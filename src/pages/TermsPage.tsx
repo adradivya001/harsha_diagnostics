@@ -8,8 +8,8 @@ export function TermsPage() {
   return (
     <>
       <Helmet>
-        <title>Terms of Use | Sree SS Yashoda Hospital</title>
-        <meta name="description" content="Terms of use for the Sree SS Yashoda Hospital website." />
+        <title>Terms of Use | Harsha Diagnostics</title>
+        <meta name="description" content="Terms of use for the Harsha Diagnostics website." />
       </Helmet>
 
       <div style={{ paddingTop: 80, minHeight: '100vh', background: 'var(--bg)' }}>

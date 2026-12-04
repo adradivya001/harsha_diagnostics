@@ -29,7 +29,7 @@ function getMode(): AppointmentMode {
 
 function buildWhatsAppText(payload: AppointmentPayload): string {
   const lines = [
-    `*Appointment Request — Sree SS Yashoda Hospital*`,
+    `*Enquiry Request — Harsha Diagnostics*`,
     ``,
     `Name: ${payload.fullName}`,
     `Phone: ${payload.phone}`,

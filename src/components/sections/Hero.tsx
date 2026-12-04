@@ -9,9 +9,7 @@ import { siteConfig } from '@/content/site.config';
 import { useReducedMotion } from '@/hooks';
 import { trackEvent } from '@/lib/analytics';
 
-import hospitalImg from '@/assets/hero/hospital.png';
-import doctorSiva from '@/assets/doctors/doctor-sivasankar.png';
-import doctorSwetha from '@/assets/doctors/doctor-swetha.png';
+import diagnosticsImg from '@/assets/hero/diagnostics.png';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -34,12 +32,11 @@ const itemVariants = {
 
 /* Specialty Ticker Item */
 const tickerSpecialties = [
-  'General & Laparoscopic Surgery',
-  'Gynaecology & Obstetrics',
-  'Neurosurgery & Spine Care',
-  'Orthopaedics & Joint Care',
-  'General Medicine & Diabetology',
-  'Neurology & Brain Care',
+  'Senior Citizen Profile',
+  'Alcohol Profile',
+  'Cardiac Profile',
+  'Complete Arthritis',
+  'Womens Gynic Profile',
 ];
 
 export function Hero() {
@@ -140,7 +137,7 @@ export function Hero() {
         width: '100%',
         padding: 'clamp(1.5rem, 3vh, 3rem) clamp(1.25rem, 3vw, 2.5rem)',
       }}>
-        <div style={{
+        <div className="hero-grid" style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(12, 1fr)',
           gap: 'clamp(2rem, 4vw, 3.5rem)',
@@ -160,12 +157,14 @@ export function Hero() {
               <div style={{
                 display: 'inline-flex',
                 alignItems: 'center',
+                flexWrap: 'wrap',
                 gap: '9px',
                 padding: '7px 16px',
                 borderRadius: '100px',
-                background: '#FFF0F3',
-                border: '1px solid #F9C0CC',
-                boxShadow: '0 2px 8px rgba(192, 24, 62, 0.05)',
+                background: 'var(--primary-bg)',
+                border: '1px solid var(--primary-border)',
+                boxShadow: '0 2px 8px rgba(15, 129, 120, 0.06)',
+                maxWidth: '100%',
               }}>
                 <motion.span
                   animate={rm ? {} : { scale: [1, 1.4, 1], opacity: [1, 0.6, 1] }}
@@ -178,12 +177,12 @@ export function Hero() {
                     boxShadow: '0 0 10px #22C55E',
                   }}
                 />
-                <span style={{ fontSize: '0.8125rem', fontWeight: 750, color: '#C0183E', letterSpacing: '0.01em' }}>
-                  24/7 Multi-Speciality & Emergency Care in Anantapur
+                <span style={{ fontSize: '0.8125rem', fontWeight: 750, color: '#0F766E', letterSpacing: '0.01em' }}>
+                  Diagnostic Testing &amp; Health Screening
                 </span>
-                <span style={{ width: '1px', height: '14px', background: '#F43F5E30', margin: '0 2px' }} />
+                <span style={{ width: '1px', height: '14px', background: '#0F766E30', margin: '0 2px' }} />
                 <span style={{ fontSize: '0.75rem', fontWeight: 650, color: '#0284C7', display: 'flex', alignItems: 'center', gap: '4px' }}>
-                  <Zap size={12} color="#0284C7" /> Active ICU Ready
+                  <Zap size={12} color="#0284C7" /> Comprehensive Diagnostic Test Packages
                 </span>
               </div>
             </motion.div>
@@ -193,6 +192,7 @@ export function Hero() {
               <div style={{
                 display: 'inline-flex',
                 alignItems: 'center',
+                flexWrap: 'wrap',
                 gap: '8px',
                 padding: '6px 14px',
                 borderRadius: '10px',
@@ -201,18 +201,19 @@ export function Hero() {
                 color: '#0369A1',
                 fontSize: '0.8125rem',
                 fontWeight: 650,
+                maxWidth: '100%',
               }}>
                 <Sparkles size={14} color="#0284C7" />
-                <span>Speciality Focus:</span>
-                <div style={{ height: '20px', overflow: 'hidden', position: 'relative', width: '240px' }}>
+                <span>Package Focus:</span>
+                <div style={{ minHeight: '22px', position: 'relative', flex: '1 1 160px', minWidth: 0 }}>
                   <AnimatePresence mode="wait">
                     <motion.span
                       key={tickerIndex}
-                      initial={{ opacity: 0, y: 12 }}
+                      initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -12 }}
-                      transition={{ duration: 0.35, ease: 'easeInOut' }}
-                      style={{ position: 'absolute', left: 0, top: 0, fontWeight: 750, color: '#0284C7', whiteSpace: 'nowrap' }}
+                      exit={{ opacity: 0, y: -10 }}
+                      transition={{ duration: 0.3, ease: 'easeInOut' }}
+                      style={{ display: 'inline-block', fontWeight: 750, color: '#0284C7', whiteSpace: 'normal', lineHeight: 1.35 }}
                     >
                       {tickerSpecialties[tickerIndex]}
                     </motion.span>
@@ -234,14 +235,14 @@ export function Hero() {
                 margin: '0 0 1.25rem 0',
               }}
             >
-              Compassionate Care.{' '}
+              Reliable Diagnostics.{' '}
               <span style={{
-                background: 'linear-gradient(135deg, #C0183E 0%, #E11D48 50%, #9F1239 100%)',
+                background: 'linear-gradient(135deg, #0F766E 0%, #0D9488 50%, #115E59 100%)',
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
                 display: 'inline-block',
               }}>
-                Trusted Expertise.
+                Better Health.
               </span>
             </motion.h1>
 
@@ -257,7 +258,7 @@ export function Hero() {
                 fontWeight: 450,
               }}
             >
-              Anantapur's premier 52-bed facility delivering advanced general & laparoscopic surgery, gynaecology, orthopaedics, neurosurgery, and round-the-clock emergency medical response.
+              Explore diagnostic test packages designed to support your health screening and laboratory testing needs. Harsha Diagnostics offers a range of diagnostic profiles with clearly listed tests and transparent package pricing.
             </motion.p>
 
             {/* CTA Buttons Row */}
@@ -271,9 +272,9 @@ export function Hero() {
                 marginBottom: '2.5rem',
               }}
             >
-              {/* Primary Book Appointment Button */}
+              {/* Primary Explore Test Packages Button */}
               <motion.button
-                onClick={() => { trackEvent('cta_book_click'); scrollTo('appointment'); }}
+                onClick={() => { trackEvent('cta_explore_packages'); scrollTo('packages'); }}
                 id="hero-book-btn"
                 whileHover={rm ? {} : { scale: 1.03, y: -3, boxShadow: '0 18px 36px rgba(192, 24, 62, 0.4)' }}
                 whileTap={rm ? {} : { scale: 0.97 }}
@@ -330,28 +331,23 @@ export function Hero() {
               </motion.a>
             </motion.div>
 
-            {/* Doctor Panel Teaser Badges (6 Doctors Summary) */}
+            {/* Diagnostic Info Strip */}
             <motion.div variants={itemVariants} style={{ display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap', paddingTop: '1.25rem', borderTop: '1px solid #E2E8F0' }}>
-              <div style={{ display: 'flex', alignItems: 'center', margin: '0 -4px' }}>
-                <div style={{ width: 36, height: 36, borderRadius: '50%', border: '2px solid #FFF', overflow: 'hidden', background: '#FFF', boxShadow: '0 2px 6px rgba(0,0,0,0.1)' }}>
-                  <img src={doctorSiva} alt="Dr. B. Siva Sankar Naik" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                </div>
-                <div style={{
-                  width: 36, height: 36, borderRadius: '50%', border: '2px solid #FFF',
-                  background: 'linear-gradient(135deg, #0F172A 0%, #1E293B 100%)', color: '#FFF',
-                  marginLeft: -10, display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  fontSize: '0.72rem', fontWeight: 800, boxShadow: '0 2px 6px rgba(0,0,0,0.1)'
-                }}>
-                  +5
-                </div>
+              <div style={{
+                width: 36, height: 36, borderRadius: '50%', border: '2px solid #FFF',
+                background: 'linear-gradient(135deg, #0F766E 0%, #115E59 100%)', color: '#FFF',
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
+                boxShadow: '0 2px 6px rgba(0,0,0,0.1)'
+              }}>
+                <Activity size={18} />
               </div>
 
               <div>
                 <div style={{ fontSize: '0.84rem', fontWeight: 750, color: '#0F172A' }}>
-                  6 Registered APMC Senior Doctors
+                  Multiple Diagnostic Test Profiles
                 </div>
                 <div style={{ fontSize: '0.72rem', color: '#64748B', display: 'flex', alignItems: 'center', gap: 4 }}>
-                  <CheckCircle2 size={12} color="#16A34A" /> General Surgery, OBG, Ortho, Neuro & Medicine
+                  <CheckCircle2 size={12} color="#16A34A" /> Blood Tests · Health Screening · Diagnostic Packages
                 </div>
               </div>
             </motion.div>
@@ -401,8 +397,8 @@ export function Hero() {
                   background: '#F1F5F9',
                 }}>
                   <motion.img
-                    src={hospitalImg}
-                    alt="Sree SS Yashoda Hospital Exterior Building in Anantapur"
+                    src={diagnosticsImg}
+                    alt="Harsha Diagnostics Laboratory"
                     style={{
                       width: '100%',
                       height: '100%',
@@ -434,7 +430,7 @@ export function Hero() {
                   >
                     <ShieldCheck size={15} color="#93C5FD" />
                     <span style={{ fontSize: '0.78rem', fontWeight: 750, color: '#FFFFFF' }}>
-                      APPCB Reg. 53622
+                      Diagnostic Test Packages
                     </span>
                   </motion.div>
 
@@ -454,7 +450,7 @@ export function Hero() {
                   >
                     <BedDouble size={15} color="#C0183E" />
                     <span style={{ fontSize: '0.78rem', fontWeight: 800, color: '#0F172A' }}>
-                      52 Inpatient Beds Facility
+                      Patient-Focused Testing
                     </span>
                   </motion.div>
 
@@ -470,8 +466,8 @@ export function Hero() {
                   }}>
                     <MapPin size={16} color="#C0183E" />
                     <div>
-                      <div style={{ fontSize: '0.8125rem', fontWeight: 800, color: '#0F172A', lineHeight: 1 }}>Khaja Nagar</div>
-                      <div style={{ fontSize: '0.6875rem', fontWeight: 600, color: '#64748B', marginTop: 2 }}>Anantapur, Andhra Pradesh</div>
+                      <div style={{ fontSize: '0.8125rem', fontWeight: 800, color: '#0F172A', lineHeight: 1 }}>Harsha Diagnostics</div>
+                      <div style={{ fontSize: '0.6875rem', fontWeight: 600, color: '#64748B', marginTop: 2 }}>Drivers Colony, Anantapur</div>
                     </div>
                   </div>
                 </div>
@@ -519,16 +515,16 @@ export function Hero() {
                   </div>
 
                   {/* Status Indicator */}
-                  <div style={{ textAlign: 'right', flexShrink: 0 }}>
-                    <div style={{ fontSize: '0.8125rem', fontWeight: 750, color: '#FFFFFF', display: 'flex', alignItems: 'center', gap: 6, justifyContent: 'flex-end' }}>
+                  <div style={{ textAlign: 'right', minWidth: 0 }}>
+                    <div style={{ fontSize: 'clamp(0.75rem, 2.5vw, 0.8125rem)', fontWeight: 750, color: '#FFFFFF', display: 'flex', alignItems: 'center', gap: 6, justifyContent: 'flex-end', flexWrap: 'wrap' }}>
                       <motion.span
                         animate={rm ? {} : { opacity: [1, 0.3, 1] }}
                         transition={{ duration: 1.2, repeat: Infinity }}
-                        style={{ width: 8, height: 8, borderRadius: '50%', background: '#22C55E', boxShadow: '0 0 8px #22C55E' }}
+                        style={{ width: 8, height: 8, borderRadius: '50%', background: '#22C55E', boxShadow: '0 0 8px #22C55E', flexShrink: 0 }}
                       />
-                      Active ICU & Surgery
+                      Diagnostic Lab &amp; Screening
                     </div>
-                    <div style={{ fontSize: '0.6875rem', color: '#94A3B8', marginTop: 1 }}>72 BPM · 24/7 Operations</div>
+                    <div style={{ fontSize: '0.6875rem', color: '#94A3B8', marginTop: 1 }}>Preventive Health Screening</div>
                   </div>
                 </div>
               </div>
@@ -550,40 +546,40 @@ export function Hero() {
         >
           {[
             {
-              icon: Stethoscope,
-              title: '9+ Specialities',
-              desc: 'General Surgery, OBG, Ortho & Neurosurgery',
-              accent: '#C0183E',
-              bg: '#FFF0F3',
-              border: '#F9C0CC',
-              link: 'specialities'
+              icon: Activity,
+              title: '5 Health Profiles',
+              desc: 'Senior Citizen, Cardiac, Alcohol, Arthritis & Womens Gynic',
+              accent: '#0F8178',
+              bg: '#E8F5F1',
+              border: '#B7E4D8',
+              link: 'packages'
             },
             {
-              icon: BedDouble,
-              title: '52 Inpatient Beds',
-              desc: 'Modern ICU, Surgical & General Wards',
+              icon: ShieldCheck,
+              title: 'Blood & Lab Tests',
+              desc: 'CBC, CRP, LFT, RFT, Thyroid, Lipid & Vitamin Profiles',
               accent: '#0284C7',
               bg: '#F0F9FF',
               border: '#BAE6FD',
-              link: 'why-choose'
+              link: 'packages'
             },
             {
               icon: Clock,
-              title: '24/7 Active Care',
-              desc: 'Round-the-Clock Emergency & Trauma Unit',
+              title: 'Extended Hours',
+              desc: 'Mon–Sat 6 AM–9 PM · Sun 6:30 AM–5:30 PM',
               accent: '#10B981',
               bg: '#ECFDF5',
               border: '#A7F3D0',
               link: 'contact'
             },
             {
-              icon: UserCheck,
-              title: '6 APMC Doctors',
-              desc: 'Senior Registered Medical Specialists',
-              accent: '#8B5CF6',
-              bg: '#F5F3FF',
-              border: '#DDD6FE',
-              link: 'doctors'
+              icon: MapPin,
+              title: 'Drivers Colony',
+              desc: '80 Feet Rd, Anantapur · Call +91 93988 20185',
+              accent: '#C2410C',
+              bg: '#FFF7ED',
+              border: '#FED7AA',
+              link: 'contact'
             },
           ].map((card) => (
             <motion.div

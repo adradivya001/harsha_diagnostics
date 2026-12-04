@@ -11,13 +11,12 @@ const E = [0.22, 1, 0.36, 1] as const;
 type NavItem = { label: string; href: string; sectionId?: string };
 
 const navLinks: NavItem[] = [
-  { label: 'Home',         href: '/',              sectionId: 'home' },
-  { label: 'About',        href: '/#about',        sectionId: 'about' },
-  { label: 'Doctors',      href: '/#doctors',      sectionId: 'doctors' },
-  { label: 'Specialities', href: '/#specialities', sectionId: 'specialities' },
-  { label: 'Services',     href: '/#why-choose',   sectionId: 'why-choose' },
-  { label: 'Blog',         href: '/blog' },
-  { label: 'Contact',      href: '/#contact',      sectionId: 'contact' },
+  { label: 'Home',       href: '/',           sectionId: 'hero' },
+  { label: 'About',      href: '/about',      sectionId: 'about' },
+  { label: 'Doctor',     href: '/doctor',     sectionId: 'doctor' },
+  { label: 'Tests',      href: '/tests',      sectionId: 'packages' },
+  { label: 'Facilities', href: '/facilities', sectionId: 'facilities' },
+  { label: 'Contact',    href: '/contact',    sectionId: 'contact' },
 ];
 
 function scrollTo(id: string) {
@@ -41,14 +40,17 @@ export function Navbar() {
           return;
         }
       }
-      setActiveSection('home');
+      setActiveSection('hero');
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  useEffect(() => { setMobileOpen(false); }, [location.pathname]);
+  useEffect(() => {
+    setMobileOpen(false);
+    window.scrollTo(0, 0);
+  }, [location.pathname]);
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? 'hidden' : '';
     return () => { document.body.style.overflow = ''; };
@@ -60,7 +62,7 @@ export function Navbar() {
   }, [location.pathname]);
 
   const isItemActive = (item: NavItem) =>
-    item.sectionId ? activeSection === item.sectionId : location.pathname === item.href;
+    location.pathname === '/' && item.sectionId ? activeSection === item.sectionId : location.pathname === item.href;
 
   return (
     <>
@@ -90,31 +92,16 @@ export function Navbar() {
         }}
       >
         <div style={{ maxWidth: 1380, margin: '0 auto', padding: '0 clamp(1.25rem, 3vw, 2.5rem)' }}>
-          <div style={{ display: 'flex', alignItems: 'center', height: 66, gap: 8, justifyContent: 'space-between' }}>
+          <div style={{ display: 'flex', alignItems: 'center', minHeight: 76, padding: '6px 0', gap: 8, justifyContent: 'space-between' }}>
 
             {/* Logo */}
             <Link
               to="/"
               onClick={() => scrollTo('home')}
-              aria-label="Sree SS Yashoda Hospital"
+              aria-label="Harsha Diagnostics"
               style={{ display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0, textDecoration: 'none' }}
             >
-              <div style={{
-                width: 42, height: 42, borderRadius: 11, overflow: 'hidden',
-                background: 'white', border: '1.5px solid #F9C0CC',
-                display: 'flex', alignItems: 'center', justifyContent: 'center',
-                boxShadow: '0 2px 8px rgba(192,24,62,0.1)', flexShrink: 0,
-              }}>
-                <img src={logoFull} alt="" aria-hidden="true" style={{ height: 30, width: 'auto', objectFit: 'contain' }} />
-              </div>
-              <div>
-                <div style={{ fontFamily: 'Fraunces, Georgia, serif', fontSize: '0.9rem', fontWeight: 700, color: '#0D1B2A', lineHeight: 1.2 }}>
-                  Sree SS Yashoda
-                </div>
-                <div style={{ fontSize: '0.6rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#64748B' }}>
-                  Hospital · Anantapur
-                </div>
-              </div>
+              <img src={logoFull} alt="Harsha Diagnostics" className="navbar-logo-img" />
             </Link>
 
             {/* Desktop nav */}
@@ -163,24 +150,6 @@ export function Navbar() {
 
             {/* Desktop CTAs */}
             <div className="desktop-ctas" style={{ display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0 }}>
-              <a
-                href={`tel:${siteConfig.contact.phone}`}
-                onClick={() => trackEvent('nav_call_click')}
-                id="nav-phone"
-                style={{
-                  display: 'flex', alignItems: 'center', gap: 7,
-                  padding: '8px 14px', borderRadius: 9,
-                  background: '#F8FAFC', border: '1px solid #E2E8F0',
-                  fontSize: '0.875rem', fontWeight: 600, color: '#374151',
-                  textDecoration: 'none', transition: 'border-color 140ms',
-                  whiteSpace: 'nowrap',
-                }}
-                onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderColor = '#F9C0CC'; (e.currentTarget as HTMLElement).style.color = '#C0183E'; }}
-                onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = '#E2E8F0'; (e.currentTarget as HTMLElement).style.color = '#374151'; }}
-              >
-                <Phone size={14} color="#C0183E" />
-                {siteConfig.contact.phoneDisplay}
-              </a>
               <button
                 onClick={() => { trackEvent('nav_book_click'); scrollTo('appointment'); }}
                 id="nav-book-btn"
@@ -240,10 +209,7 @@ export function Navbar() {
               <motion.div key={item.href} initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.18, delay: i * 0.04 }}>
                 <Link
                   to={item.href}
-                  onClick={e => {
-                    if (item.sectionId && location.pathname === '/') { e.preventDefault(); handleClick(item); }
-                    else setMobileOpen(false);
-                  }}
+                  onClick={() => setMobileOpen(false)}
                   style={{
                     display: 'flex', justifyContent: 'space-between', alignItems: 'center',
                     padding: '13px 0', borderBottom: '1px solid #F1F5F9',

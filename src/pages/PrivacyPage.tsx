@@ -8,8 +8,8 @@ export function PrivacyPage() {
   return (
     <>
       <Helmet>
-        <title>Privacy Policy | Sree SS Yashoda Hospital</title>
-        <meta name="description" content="Privacy policy for Sree SS Yashoda Hospital website and appointment request form." />
+        <title>Privacy Policy | Harsha Diagnostics</title>
+        <meta name="description" content="Privacy policy for Harsha Diagnostics website and enquiry form." />
       </Helmet>
 
       <div style={{ paddingTop: 80, minHeight: '100vh', background: 'var(--bg)' }}>

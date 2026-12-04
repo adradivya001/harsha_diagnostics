@@ -5,6 +5,13 @@ import { Footer } from '@/components/layout/Footer';
 import { StickyCallBar } from '@/components/layout/StickyCallBar';
 import { LogoWatermarkField } from '@/components/effects/LogoWatermarkField';
 import { HomePage } from '@/pages/HomePage';
+import {
+  AboutPage,
+  DoctorRoutePage,
+  TestsPage,
+  FacilitiesPage,
+  ContactPage,
+} from '@/pages/SectionPages';
 import { DoctorPage } from '@/pages/DoctorPage';
 import { SpecialityPage } from '@/pages/SpecialityPage';
 import { BlogPage } from '@/pages/BlogPage';
@@ -20,13 +27,18 @@ function SkipLink() {
 export default function App() {
   return (
     <HelmetProvider>
-      <BrowserRouter>
+      <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <SkipLink />
         <LogoWatermarkField />
         <Navbar />
         <main id="main-content">
           <Routes>
             <Route path="/" element={<HomePage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/doctor" element={<DoctorRoutePage />} />
+            <Route path="/tests" element={<TestsPage />} />
+            <Route path="/facilities" element={<FacilitiesPage />} />
+            <Route path="/contact" element={<ContactPage />} />
             <Route path="/doctors/:slug" element={<DoctorPage />} />
             <Route path="/specialities/:slug" element={<SpecialityPage />} />
             <Route path="/blog" element={<BlogPage />} />

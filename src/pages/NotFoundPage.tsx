@@ -6,7 +6,7 @@ export function NotFoundPage() {
   return (
     <>
       <Helmet>
-        <title>Page Not Found | Sree SS Yashoda Hospital</title>
+        <title>Page Not Found | Harsha Diagnostics</title>
       </Helmet>
 
       <div style={{

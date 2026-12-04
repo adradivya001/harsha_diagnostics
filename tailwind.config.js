@@ -8,9 +8,9 @@ export default {
     extend: {
       colors: {
         primary: {
-          DEFAULT: '#8B1538',
-          dark: '#68102A',
-          light: '#A61C45',
+          DEFAULT: '#0F766E',
+          dark: '#115E59',
+          light: '#14B8A6',
         },
         maroon: {
           50: '#FDF3F6',

@@ -1,55 +1,27 @@
-// ============================================================
-// FAQ DATA
-// Safe, generic, medically conservative questions only
-// ============================================================
-
 export interface FAQItem {
-  id: string;
   question: string;
   answer: string;
 }
 
 export const faqs: FAQItem[] = [
   {
-    id: 'book-appointment',
-    question: 'How do I book an appointment?',
+    question: 'How do I book a diagnostic package at Harsha Diagnostics?',
     answer:
-      'You can book an appointment by calling us at +91 87122 51147 or by filling out the appointment request form on this website. Our team will contact you to confirm your appointment details.',
+      'You can click "Enquire Now" on any package card to send a prefilled WhatsApp enquiry, or use the enquiry form on this page.',
   },
   {
-    id: 'location',
-    question: 'Where is the hospital located?',
+    question: 'Do I need to fast before my blood test or health profile?',
     answer:
-      'Sree SS Yashoda Hospital is located at D.No. 13-3-385-6, Khaja Nagar (Old Town), Anantapur, Andhra Pradesh — beside Chaitanya Junior College, near the RTC Bus Stand and Dwaraka Petrol Bunk.',
+      'Some tests such as Lipid Profile, Glucose, or OGTT may require 8–12 hours of fasting. Please confirm preparation instructions with our team when booking.',
   },
   {
-    id: 'specialities',
-    question: 'Which specialities are available?',
+    question: 'What diagnostic packages are currently available?',
     answer:
-      'We offer specialist consultations and care in General Surgery, Laparoscopic Surgery, Laser & Endoscopic Procedures, Urology, Gynaecology, Orthopaedics, ENT, Diabetology and Nephrology.',
+      'We offer five core profiles: Senior Citizen Male & Female Profile (₹2,500), Alcohol Profile (₹1,499), Cardiac Profile (₹1,199), Complete Arthritis (₹2,500), and Womens Gynic Profile (₹2,199).',
   },
   {
-    id: 'first-visit',
-    question: 'What should I bring to my first visit?',
+    question: 'Can I enquire about individual tests instead of a full package?',
     answer:
-      'Please bring a valid ID proof, any previous medical reports or prescriptions relevant to your condition, and a list of current medications if applicable. This helps the doctor provide a more informed consultation.',
-  },
-  {
-    id: 'same-as-hyderabad',
-    question: 'Is this the same as Yashoda Hospitals in Hyderabad?',
-    answer:
-      'No. Sree SS Yashoda Hospital, Anantapur is an independent hospital. It is not affiliated with, nor part of, the Yashoda Hospitals group based in Hyderabad.',
-  },
-  {
-    id: 'hours-emergency',
-    question: 'What are the hospital\'s operating hours or emergency services?',
-    answer:
-      'For information about operating hours or emergency services, please call the hospital directly at +91 87122 51147 to confirm.',
-  },
-  {
-    id: 'insurance',
-    question: 'Do you accept health insurance or cashless treatment?',
-    answer:
-      'For information about insurance and payment options, please call us at +91 87122 51147 to confirm what is available.',
+      'Yes. You can browse our diagnostic test categories and contact us via phone or WhatsApp to enquire about individual tests.',
   },
 ];

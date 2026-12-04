@@ -28,22 +28,12 @@ export function Footer() {
         }}>
           {/* Brand */}
           <div style={{ gridColumn: 'span 1' }}>
-            {/* Original Logo Container (White background pill to showcase full original logo crisp & clear) */}
-            <div style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              padding: '10px 16px',
-              borderRadius: '16px',
-              background: '#FFFFFF',
-              boxShadow: '0 4px 16px rgba(0, 0, 0, 0.15)',
-              marginBottom: '1.25rem',
-            }}>
-              <img
-                src={logoFull}
-                alt="Sree SS Yashoda Hospital"
-                style={{ height: 48, width: 'auto', objectFit: 'contain' }}
-              />
-            </div>
+            <img
+              src={logoFull}
+              alt="Harsha Diagnostics"
+              className="site-footer-logo-img"
+              style={{ marginBottom: '1.25rem', display: 'block' }}
+            />
 
             <p style={{ color: 'var(--dark-text-muted)', fontSize: '0.9rem', lineHeight: 1.7, maxWidth: 280 }}>
               {siteConfig.tagline}
@@ -71,8 +61,8 @@ export function Footer() {
               Navigation
             </h3>
             <ul style={{ display: 'flex', flexDirection: 'column', gap: 8, listStyle: 'none', padding: 0, margin: 0 }}>
-              {['/', '/#about', '/#doctors', '/#specialities', '/#services', '/blog', '/#contact'].map((href, i) => {
-                const labels = ['Home', 'About', 'Doctors', 'Specialities', 'Services', 'Blog', 'Contact'];
+              {['/', '/about', '/doctor', '/tests', '/facilities', '/contact'].map((href, i) => {
+                const labels = ['Home', 'About', 'Doctor', 'Tests', 'Facilities', 'Contact'];
                 return (
                   <li key={href}>
                     <Link
