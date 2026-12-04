@@ -106,7 +106,7 @@ export function Navbar() {
 
             <Link
               to="/contact"
-              className="btn btn-primary"
+              className="btn btn-primary mobile-only-book-btn"
               style={{
                 padding: '8px 14px',
                 fontSize: '0.8rem',
@@ -119,7 +119,7 @@ export function Navbar() {
             </Link>
 
             {/* Desktop nav */}
-            <nav aria-label="Main navigation" className="desktop-nav" style={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+            <nav aria-label="Main navigation" className="desktop-nav" style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
               {navLinks.map((item) => {
                 const active = isItemActive(item);
                 return (
@@ -138,8 +138,8 @@ export function Navbar() {
                       padding: '6px 13px', borderRadius: 8,
                       fontSize: '0.875rem', fontWeight: active ? 600 : 500,
                       textDecoration: 'none',
-                      color: active ? '#C0183E' : '#374151',
-                      background: active ? '#FFF0F3' : 'transparent',
+                      color: active ? '#0F8178' : '#374151',
+                      background: active ? '#E8F5F1' : 'transparent',
                       transition: 'color 140ms, background 140ms',
                       whiteSpace: 'nowrap', outline: 'none',
                     }}
@@ -164,24 +164,26 @@ export function Navbar() {
 
             {/* Desktop CTAs */}
             <div className="desktop-ctas" style={{ display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0 }}>
-              <button
-                onClick={() => { trackEvent('nav_book_click'); scrollTo('appointment'); }}
+              <Link
+                to="/contact"
+                onClick={() => trackEvent('nav_book_click')}
                 id="nav-book-btn"
                 style={{
                   display: 'inline-flex', alignItems: 'center', gap: 7,
-                  padding: '8px 18px', borderRadius: 9, border: 'none', cursor: 'pointer',
-                  background: 'linear-gradient(135deg, #C0183E 0%, #A6152F 100%)',
+                  padding: '9px 18px', borderRadius: 9, border: 'none', cursor: 'pointer',
+                  background: 'linear-gradient(135deg, #0F8178 0%, #075E5A 100%)',
                   color: 'white', fontSize: '0.875rem', fontWeight: 700,
-                  boxShadow: '0 4px 14px rgba(192,24,62,0.25)',
+                  boxShadow: '0 4px 14px rgba(15, 129, 120, 0.25)',
                   fontFamily: 'Inter, system-ui, sans-serif',
                   whiteSpace: 'nowrap',
+                  textDecoration: 'none',
                   transition: 'box-shadow 200ms',
                 }}
-                onMouseEnter={e => { (e.currentTarget as HTMLElement).style.boxShadow = '0 6px 20px rgba(192,24,62,0.4)'; }}
-                onMouseLeave={e => { (e.currentTarget as HTMLElement).style.boxShadow = '0 4px 14px rgba(192,24,62,0.25)'; }}
+                onMouseEnter={e => { (e.currentTarget as HTMLElement).style.boxShadow = '0 6px 20px rgba(15, 129, 120, 0.4)'; }}
+                onMouseLeave={e => { (e.currentTarget as HTMLElement).style.boxShadow = '0 4px 14px rgba(15, 129, 120, 0.25)'; }}
               >
-                Contact Us <ArrowRight size={14} />
-              </button>
+                Book Appointment <ArrowRight size={14} />
+              </Link>
             </div>
 
             {/* Mobile hamburger */}

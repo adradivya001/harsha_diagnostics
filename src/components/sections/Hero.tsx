@@ -67,8 +67,8 @@ export function Hero() {
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'center',
-        paddingTop: '86px',
-        paddingBottom: '2rem',
+        paddingTop: '96px',
+        paddingBottom: '1rem',
       }}
     >
       {/* ══ PROFESSIONAL ARCHITECTURAL MEDICAL BACKGROUND ADD-ONS ══════════════ */}
@@ -153,7 +153,7 @@ export function Hero() {
             className="hero-left-col"
           >
             {/* Live Hospital Badge */}
-            <motion.div variants={itemVariants} style={{ marginBottom: '1.25rem' }}>
+            <motion.div variants={itemVariants} style={{ marginTop: '0.5rem', marginBottom: '0.75rem' }}>
               <div style={{
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -188,14 +188,14 @@ export function Hero() {
             </motion.div>
 
             {/* Dynamic Animated Specialty Ticker Bar */}
-            <motion.div variants={itemVariants} style={{ marginBottom: '1.25rem' }}>
+            <motion.div variants={itemVariants} style={{ marginTop: '0.5rem', marginBottom: '0.75rem' }}>
               <div style={{
                 display: 'inline-flex',
                 alignItems: 'center',
                 flexWrap: 'wrap',
                 gap: '8px',
                 padding: '6px 14px',
-                borderRadius: '10px',
+                borderRadius: '100px',
                 background: '#F0F9FF',
                 border: '1px solid #BAE6FD',
                 color: '#0369A1',
@@ -203,9 +203,9 @@ export function Hero() {
                 fontWeight: 650,
                 maxWidth: '100%',
               }}>
-                <Sparkles size={14} color="#0284C7" />
+                <Sparkles size={14} color="#0284C7" style={{ flexShrink: 0 }} />
                 <span>Package Focus:</span>
-                <div style={{ minHeight: '22px', position: 'relative', flex: '1 1 160px', minWidth: 0 }}>
+                <div style={{ minHeight: '20px', position: 'relative', flex: '0 1 auto', minWidth: 0 }}>
                   <AnimatePresence mode="wait">
                     <motion.span
                       key={tickerIndex}
@@ -226,13 +226,13 @@ export function Hero() {
             <motion.h1
               variants={itemVariants}
               style={{
-                fontFamily: 'Inter, system-ui, -apple-system, sans-serif',
-                fontSize: 'clamp(2.75rem, 4.5vw, 4.1rem)',
-                fontWeight: 850,
-                lineHeight: 1.1,
-                letterSpacing: '-0.035em',
+                fontFamily: 'Fraunces, Georgia, serif',
+                fontSize: 'clamp(2.25rem, 3.8vw, 3.4rem)',
+                fontWeight: 700,
+                lineHeight: 1.08,
+                letterSpacing: '-0.03em',
                 color: '#0F172A',
-                margin: '0 0 1.25rem 0',
+                margin: '0 0 0.75rem 0',
               }}
             >
               Reliable Diagnostics.{' '}
@@ -241,6 +241,7 @@ export function Hero() {
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
                 display: 'inline-block',
+                fontStyle: 'italic',
               }}>
                 Better Health.
               </span>
@@ -254,7 +255,7 @@ export function Hero() {
                 color: '#475569',
                 lineHeight: 1.7,
                 maxWidth: '580px',
-                margin: '0 0 2.25rem 0',
+                margin: '0 0 1.25rem 0',
                 fontWeight: 450,
               }}
             >
@@ -269,7 +270,7 @@ export function Hero() {
                 flexWrap: 'wrap',
                 alignItems: 'center',
                 gap: '14px',
-                marginBottom: '2.5rem',
+                marginBottom: '1.25rem',
               }}
             >
               {/* Primary Explore Test Packages Button */}

@@ -58,7 +58,14 @@
   flex-shrink: 0;
 }
 
+.mobile-only-book-btn {
+  display: none !important;
+}
+
 @media (max-width: 1024px) {
+  .mobile-only-book-btn {
+    display: inline-flex !important;
+  }
   .navbar-logo-img {
     height: 92px;
     max-width: 340px;
@@ -460,7 +467,14 @@ ul, ol { list-style: none; }
   flex-shrink: 0;
 }
 
+.mobile-only-book-btn {
+  display: none !important;
+}
+
 @media (max-width: 1024px) {
+  .mobile-only-book-btn {
+    display: inline-flex !important;
+  }
   .navbar-logo-img {
     height: 92px;
     max-width: 340px;
