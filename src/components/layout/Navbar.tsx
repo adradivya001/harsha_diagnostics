@@ -104,6 +104,20 @@ export function Navbar() {
               <img src={logoFull} alt="Harsha Diagnostics" className="navbar-logo-img" />
             </Link>
 
+            <Link
+              to="/contact"
+              className="btn btn-primary"
+              style={{
+                padding: '8px 14px',
+                fontSize: '0.8rem',
+                borderRadius: 10,
+                whiteSpace: 'nowrap',
+                flexShrink: 0,
+              }}
+            >
+              Book Appointment
+            </Link>
+
             {/* Desktop nav */}
             <nav aria-label="Main navigation" className="desktop-nav" style={{ display: 'flex', alignItems: 'center', gap: 1 }}>
               {navLinks.map((item) => {
