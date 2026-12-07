@@ -60,9 +60,6 @@ export function CareBand() {
             <a href={`tel:${siteConfig.contact.phone}`} onClick={() => trackEvent('cta_call_click')} className="btn btn-white btn-lg" id="care-band-call">
               <Phone size={17} /> {siteConfig.contact.phoneDisplay}
             </a>
-            <Link to="/#appointment" onClick={() => trackEvent('cta_book_click')} className="btn btn-outline-white btn-lg" id="care-band-book">
-              Book Appointment <ArrowRight size={17} />
-            </Link>
           </div>
         </motion.div>
       </div>

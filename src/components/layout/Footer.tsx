@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { Phone, MapPin, Heart } from 'lucide-react';
 import { siteConfig } from '@/content/site.config';
 import { specialities } from '@/content/specialities';
-import logoFull from '@/assets/logo/logo-full.png';
+import logoIcon from '@/assets/logo/logo-icon.png';
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -28,12 +28,15 @@ export function Footer() {
         }}>
           {/* Brand */}
           <div style={{ gridColumn: 'span 1' }}>
-            <img
-              src={logoFull}
-              alt="Harsha Diagnostics"
-              className="site-footer-logo-img"
-              style={{ marginBottom: '1.25rem', display: 'block' }}
-            />
+            <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: '1.25rem' }}>
+              <img
+                src={logoIcon}
+                alt=""
+                className="site-footer-logo-img"
+                style={{ display: 'block', flexShrink: 0 }}
+              />
+              <span className="site-footer-logo-text">Harsha Diagnostics</span>
+            </div>
 
             <p style={{ color: 'var(--dark-text-muted)', fontSize: '0.9rem', lineHeight: 1.7, maxWidth: 280 }}>
               {siteConfig.tagline}
@@ -106,13 +109,6 @@ export function Footer() {
               Patient Support
             </h3>
             <ul style={{ display: 'flex', flexDirection: 'column', gap: 8, listStyle: 'none', padding: 0, margin: 0 }}>
-              <li>
-                <Link to="/#appointment" style={{ color: 'var(--dark-text-muted)', fontSize: '0.875rem', transition: 'color 150ms' }}
-                  onMouseEnter={e => (e.currentTarget.style.color = 'var(--dark-text)')}
-                  onMouseLeave={e => (e.currentTarget.style.color = 'var(--dark-text-muted)')}>
-                  Book Appointment
-                </Link>
-              </li>
               <li>
                 <a href={`tel:${siteConfig.contact.phone}`} style={{ color: 'var(--dark-text-muted)', fontSize: '0.875rem', transition: 'color 150ms' }}
                   onMouseEnter={e => (e.currentTarget.style.color = 'var(--dark-text)')}

@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Phone, Menu, X, ArrowRight } from 'lucide-react';
 import { siteConfig } from '@/content/site.config';
 import { trackEvent } from '@/lib/analytics';
-import logoFull from '@/assets/logo/logo-full.png';
+import logoIcon from '@/assets/logo/logo-icon.png';
 
 const E = [0.22, 1, 0.36, 1] as const;
 
@@ -91,32 +91,42 @@ export function Navbar() {
           transition: 'box-shadow 300ms, border-color 300ms',
         }}
       >
-        <div style={{ maxWidth: 1380, margin: '0 auto', padding: '0 clamp(1.25rem, 3vw, 2.5rem)' }}>
-          <div style={{ display: 'flex', alignItems: 'center', minHeight: 76, padding: '6px 0', gap: 8, justifyContent: 'space-between' }}>
+        <div style={{ maxWidth: 1380, margin: '0 auto', padding: '0 clamp(0.75rem, 3vw, 2.5rem)' }}>
+          <div style={{ display: 'flex', alignItems: 'center', minHeight: 68, padding: '6px 0', gap: 6, justifyContent: 'space-between', minWidth: 0 }}>
 
             {/* Logo */}
             <Link
               to="/"
               onClick={() => scrollTo('home')}
               aria-label="Harsha Diagnostics"
-              style={{ display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0, textDecoration: 'none' }}
+              style={{ display: 'flex', alignItems: 'center', gap: 8, flexShrink: 1, minWidth: 0, textDecoration: 'none' }}
             >
-              <img src={logoFull} alt="Harsha Diagnostics" className="navbar-logo-img" />
+              <img src={logoIcon} alt="" className="navbar-logo-img" />
+              <span className="navbar-logo-text">Harsha Diagnostics</span>
             </Link>
 
-            <Link
-              to="/contact"
-              className="btn btn-primary mobile-only-book-btn"
+            <a
+              href={`tel:${siteConfig.contact.phone}`}
+              onClick={() => trackEvent('cta_call_click')}
+              className="mobile-only-book-btn"
+              aria-label={`Call ${siteConfig.contact.phoneDisplay}`}
               style={{
-                padding: '8px 14px',
-                fontSize: '0.8rem',
-                borderRadius: 10,
+                display: 'inline-flex', alignItems: 'center', gap: 4,
+                padding: '4px 9px',
+                fontSize: '0.68rem',
+                fontWeight: 700,
+                borderRadius: 999,
+                background: 'linear-gradient(135deg, #0F8178 0%, #075E5A 100%)',
+                color: 'white',
+                boxShadow: '0 2px 8px rgba(15, 129, 120, 0.25)',
+                textDecoration: 'none',
                 whiteSpace: 'nowrap',
                 flexShrink: 0,
               }}
             >
-              Book Appointment
-            </Link>
+              <Phone size={10} strokeWidth={2.5} />
+              <span>{siteConfig.contact.phoneDisplay}</span>
+            </a>
 
             {/* Desktop nav */}
             <nav aria-label="Main navigation" className="desktop-nav" style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
@@ -164,26 +174,43 @@ export function Navbar() {
 
             {/* Desktop CTAs */}
             <div className="desktop-ctas" style={{ display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0 }}>
-              <Link
-                to="/contact"
-                onClick={() => trackEvent('nav_book_click')}
+              <a
+                href={`tel:${siteConfig.contact.phone}`}
+                onClick={() => trackEvent('cta_call_click')}
                 id="nav-book-btn"
+                aria-label={`Call ${siteConfig.contact.phoneDisplay}`}
                 style={{
-                  display: 'inline-flex', alignItems: 'center', gap: 7,
-                  padding: '9px 18px', borderRadius: 9, border: 'none', cursor: 'pointer',
+                  display: 'inline-flex', alignItems: 'center', gap: 8,
+                  padding: '9px 18px', borderRadius: 999, border: '1px solid rgba(255,255,255,0.2)', cursor: 'pointer',
                   background: 'linear-gradient(135deg, #0F8178 0%, #075E5A 100%)',
-                  color: 'white', fontSize: '0.875rem', fontWeight: 700,
-                  boxShadow: '0 4px 14px rgba(15, 129, 120, 0.25)',
+                  color: 'white', fontSize: '0.9rem', fontWeight: 700,
+                  letterSpacing: '0.02em',
+                  boxShadow: '0 4px 16px rgba(15, 129, 120, 0.32)',
                   fontFamily: 'Inter, system-ui, sans-serif',
                   whiteSpace: 'nowrap',
                   textDecoration: 'none',
-                  transition: 'box-shadow 200ms',
+                  transition: 'transform 180ms ease, box-shadow 200ms ease',
                 }}
-                onMouseEnter={e => { (e.currentTarget as HTMLElement).style.boxShadow = '0 6px 20px rgba(15, 129, 120, 0.4)'; }}
-                onMouseLeave={e => { (e.currentTarget as HTMLElement).style.boxShadow = '0 4px 14px rgba(15, 129, 120, 0.25)'; }}
+                onMouseEnter={e => {
+                  const el = e.currentTarget as HTMLElement;
+                  el.style.boxShadow = '0 8px 24px rgba(15, 129, 120, 0.48)';
+                  el.style.transform = 'translateY(-1px)';
+                }}
+                onMouseLeave={e => {
+                  const el = e.currentTarget as HTMLElement;
+                  el.style.boxShadow = '0 4px 16px rgba(15, 129, 120, 0.32)';
+                  el.style.transform = 'translateY(0)';
+                }}
               >
-                Book Appointment <ArrowRight size={14} />
-              </Link>
+                <span style={{
+                  display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+                  width: 24, height: 24, borderRadius: '50%',
+                  background: 'rgba(255, 255, 255, 0.18)',
+                }}>
+                  <Phone size={13} strokeWidth={2.5} />
+                </span>
+                <span>{siteConfig.contact.phoneDisplay}</span>
+              </a>
             </div>
 
             {/* Mobile hamburger */}
@@ -242,9 +269,6 @@ export function Navbar() {
               <a href={`tel:${siteConfig.contact.phone}`} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, padding: '13px', borderRadius: 12, border: '1.5px solid #E2E8F0', background: '#F8FAFC', fontSize: '0.9375rem', fontWeight: 700, color: '#0D1B2A', textDecoration: 'none' }}>
                 <Phone size={16} color="#C0183E" /> {siteConfig.contact.phoneDisplay}
               </a>
-              <button onClick={() => { setMobileOpen(false); scrollTo('appointment'); }} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, padding: '13px', borderRadius: 12, border: 'none', background: '#C0183E', color: 'white', fontSize: '0.9375rem', fontWeight: 700, cursor: 'pointer', fontFamily: 'Inter, system-ui, sans-serif' }}>
-                Book Appointment <ArrowRight size={16} />
-              </button>
             </div>
           </motion.nav>
         )}

@@ -51,11 +51,20 @@
 
 /* ── Responsive Logo Sizing ───────────────────────────────── */
 .navbar-logo-img {
-  height: 96px;
-  max-width: 380px;
-  width: auto;
+  height: 68px;
+  width: 68px;
   object-fit: contain;
   flex-shrink: 0;
+}
+
+.navbar-logo-text {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #A84210;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  white-space: nowrap;
 }
 
 .mobile-only-book-btn {
@@ -67,8 +76,11 @@
     display: inline-flex !important;
   }
   .navbar-logo-img {
-    height: 92px;
-    max-width: 340px;
+    height: 58px;
+    width: 58px;
+  }
+  .navbar-logo-text {
+    font-size: 1.25rem;
   }
   .hero-grid {
     grid-template-columns: 1fr !important;
@@ -88,29 +100,49 @@ html, body {
 
 @media (max-width: 480px) {
   .navbar-logo-img {
-    height: 86px;
-    max-width: 280px;
+    height: 38px;
+    width: 38px;
+  }
+  .navbar-logo-text {
+    font-size: 0.9rem;
+    white-space: normal;
+    line-height: 1.08;
   }
 }
 
 @media (max-width: 360px) {
   .navbar-logo-img {
-    height: 76px;
-    max-width: 240px;
+    height: 36px;
+    width: 36px;
+  }
+  .navbar-logo-text {
+    font-size: 0.85rem;
   }
 }
 
 .site-footer-logo-img {
-  height: 98px;
-  max-width: 380px;
-  width: auto;
+  height: 78px;
+  width: 78px;
   object-fit: contain;
+  flex-shrink: 0;
+}
+
+.site-footer-logo-text {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: #E06D3B;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
 }
 
 @media (max-width: 640px) {
   .site-footer-logo-img {
-    height: 80px;
-    max-width: 300px;
+    height: 64px;
+    width: 64px;
+  }
+  .site-footer-logo-text {
+    font-size: 1.3rem;
   }
 }
   --bg-deep:        #EFF2F7;
@@ -460,11 +492,20 @@ ul, ol { list-style: none; }
 
 /* ── Harsha Diagnostics Responsive Logo Dimensions ─────────── */
 .navbar-logo-img {
-  height: 96px;
-  max-width: 380px;
-  width: auto;
+  height: 68px;
+  width: 68px;
   object-fit: contain;
   flex-shrink: 0;
+}
+
+.navbar-logo-text {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #A84210;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  white-space: nowrap;
 }
 
 .mobile-only-book-btn {
@@ -476,8 +517,11 @@ ul, ol { list-style: none; }
     display: inline-flex !important;
   }
   .navbar-logo-img {
-    height: 92px;
-    max-width: 340px;
+    height: 58px;
+    width: 58px;
+  }
+  .navbar-logo-text {
+    font-size: 1.25rem;
   }
   .hero-grid {
     grid-template-columns: 1fr !important;
@@ -497,28 +541,48 @@ html, body {
 
 @media (max-width: 480px) {
   .navbar-logo-img {
-    height: 86px;
-    max-width: 280px;
+    height: 38px;
+    width: 38px;
+  }
+  .navbar-logo-text {
+    font-size: 0.9rem;
+    white-space: normal;
+    line-height: 1.08;
   }
 }
 
 @media (max-width: 360px) {
   .navbar-logo-img {
-    height: 76px;
-    max-width: 240px;
+    height: 36px;
+    width: 36px;
+  }
+  .navbar-logo-text {
+    font-size: 0.85rem;
   }
 }
 
 .site-footer-logo-img {
-  height: 98px;
-  max-width: 380px;
-  width: auto;
+  height: 78px;
+  width: 78px;
   object-fit: contain;
+  flex-shrink: 0;
+}
+
+.site-footer-logo-text {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: #E06D3B;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
 }
 
 @media (max-width: 640px) {
   .site-footer-logo-img {
-    height: 80px;
-    max-width: 300px;
+    height: 64px;
+    width: 64px;
+  }
+  .site-footer-logo-text {
+    font-size: 1.3rem;
   }
 }

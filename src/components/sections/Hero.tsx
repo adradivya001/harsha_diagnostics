@@ -157,32 +157,36 @@ export function Hero() {
               <div style={{
                 display: 'inline-flex',
                 alignItems: 'center',
+                justifyContent: 'center',
                 flexWrap: 'wrap',
-                gap: '9px',
-                padding: '7px 16px',
-                borderRadius: '100px',
+                gap: '6px 9px',
+                padding: '8px 16px',
+                borderRadius: '20px',
                 background: 'var(--primary-bg)',
                 border: '1px solid var(--primary-border)',
                 boxShadow: '0 2px 8px rgba(15, 129, 120, 0.06)',
                 maxWidth: '100%',
               }}>
-                <motion.span
-                  animate={rm ? {} : { scale: [1, 1.4, 1], opacity: [1, 0.6, 1] }}
-                  transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
-                  style={{
-                    width: '9px',
-                    height: '9px',
-                    borderRadius: '50%',
-                    background: '#22C55E',
-                    boxShadow: '0 0 10px #22C55E',
-                  }}
-                />
-                <span style={{ fontSize: '0.8125rem', fontWeight: 750, color: '#0F766E', letterSpacing: '0.01em' }}>
-                  Diagnostic Testing &amp; Health Screening
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+                  <motion.span
+                    animate={rm ? {} : { scale: [1, 1.4, 1], opacity: [1, 0.6, 1] }}
+                    transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
+                    style={{
+                      width: '9px',
+                      height: '9px',
+                      borderRadius: '50%',
+                      background: '#22C55E',
+                      boxShadow: '0 0 10px #22C55E',
+                      flexShrink: 0,
+                    }}
+                  />
+                  <span style={{ fontSize: '0.8125rem', fontWeight: 750, color: '#0F766E', letterSpacing: '0.01em' }}>
+                    Diagnostic Testing &amp; Health Screening
+                  </span>
                 </span>
-                <span style={{ width: '1px', height: '14px', background: '#0F766E30', margin: '0 2px' }} />
-                <span style={{ fontSize: '0.75rem', fontWeight: 650, color: '#0284C7', display: 'flex', alignItems: 'center', gap: '4px' }}>
-                  <Zap size={12} color="#0284C7" /> Comprehensive Diagnostic Test Packages
+                <span className="hero-badge-divider" style={{ width: '1px', height: '14px', background: '#0F766E30', margin: '0 2px' }} />
+                <span style={{ fontSize: '0.75rem', fontWeight: 650, color: '#0284C7', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                  <Zap size={12} color="#0284C7" style={{ flexShrink: 0 }} /> Comprehensive Diagnostic Test Packages
                 </span>
               </div>
             </motion.div>
@@ -273,31 +277,6 @@ export function Hero() {
                 marginBottom: '1.25rem',
               }}
             >
-              {/* Primary Explore Test Packages Button */}
-              <motion.button
-                onClick={() => { trackEvent('cta_explore_packages'); scrollTo('packages'); }}
-                id="hero-book-btn"
-                whileHover={rm ? {} : { scale: 1.03, y: -3, boxShadow: '0 18px 36px rgba(192, 24, 62, 0.4)' }}
-                whileTap={rm ? {} : { scale: 0.97 }}
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '10px',
-                  padding: '16px 34px',
-                  borderRadius: '16px',
-                  border: 'none',
-                  cursor: 'pointer',
-                  background: 'linear-gradient(135deg, #C0183E 0%, #9F1239 100%)',
-                  color: '#FFFFFF',
-                  fontSize: '1rem',
-                  fontWeight: 750,
-                  boxShadow: '0 10px 28px rgba(192, 24, 62, 0.3)',
-                  fontFamily: 'Inter, system-ui, sans-serif',
-                }}
-              >
-                Book an Appointment <ArrowRight size={18} />
-              </motion.button>
-
               {/* Emergency Call Button */}
               <motion.a
                 href={`tel:${siteConfig.contact.phone}`}
@@ -608,7 +587,7 @@ export function Hero() {
                 border: `1.5px solid ${card.border}`,
                 display: 'flex',
                 alignItems: 'center',
-                justify: 'center',
+                justifyContent: 'center',
                 flexShrink: 0,
               }}>
                 <card.icon size={24} color={card.accent} />
@@ -630,6 +609,9 @@ export function Hero() {
 
       {/* Responsive Styles */}
       <style>{`
+        @media (max-width: 640px) {
+          .hero-badge-divider { display: none !important; }
+        }
         @media (max-width: 992px) {
           .hero-left-col { grid-column: span 12 !important; text-align: center; }
           .hero-left-col p { margin-left: auto !important; margin-right: auto !important; }

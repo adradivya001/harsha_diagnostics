@@ -118,13 +118,13 @@ export function Appointment() {
             transition={{ duration: 0.7, ease: EASE }}
             style={{ position: 'sticky', top: 100 }}
           >
-            <div className="section-label">Book Appointment</div>
+            <div className="section-label">Contact &amp; Enquiry</div>
             <h2 id="appointment-heading" className="display-lg" style={{ marginBottom: '1rem' }}>
               Take the Next Step Towards{' '}
               <span style={{ color: 'var(--primary)', fontStyle: 'italic' }}>Better Healthcare</span>
             </h2>
             <p className="lead" style={{ marginBottom: '2rem' }}>
-              Fill the form or call us directly. We'll confirm your appointment details personally.
+              Fill the form or call us directly. We'll get back to you personally.
             </p>
 
             <a
