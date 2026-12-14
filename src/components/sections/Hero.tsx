@@ -383,7 +383,7 @@ export function Hero() {
                       width: '100%',
                       height: '100%',
                       objectFit: 'cover',
-                      objectPosition: 'center 42%',
+                      objectPosition: 'center 25%',
                     }}
                     style2={{ y: heroY }}
                   />

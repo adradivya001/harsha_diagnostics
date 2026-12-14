@@ -42,7 +42,7 @@ export function About() {
               <img
                 src={diagnosticsImg}
                 alt="Harsha Diagnostics Laboratory"
-                style={{ width: '100%', height: 'clamp(280px, 34vw, 400px)', objectFit: 'cover', display: 'block' }}
+                style={{ width: '100%', height: 'clamp(280px, 34vw, 400px)', objectFit: 'cover', objectPosition: 'center 25%', display: 'block' }}
               />
               <div
                 style={{
