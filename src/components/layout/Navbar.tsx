@@ -129,7 +129,7 @@ export function Navbar() {
             </a>
 
             {/* Desktop nav */}
-            <nav aria-label="Main navigation" className="desktop-nav" style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+            <nav aria-label="Main navigation" className="desktop-nav" style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
               {navLinks.map((item) => {
                 const active = isItemActive(item);
                 return (

@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { useInView, useReducedMotion } from '@/hooks';
-import aboutImg from '@/assets/hero/about-screening.png';
+import aboutImg from '@/assets/hero/about-screening.jpg';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 

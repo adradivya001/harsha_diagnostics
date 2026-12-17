@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { FlaskConical, ClipboardCheck, HeartHandshake, PhoneCall } from 'lucide-react';
+import { FlaskConical, ClipboardCheck, HeartHandshake, PhoneCall, Home, Clock } from 'lucide-react';
 import { useInView, useReducedMotion } from '@/hooks';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -24,6 +24,16 @@ const REASONS = [
     title: 'Contact for Test Enquiries',
     description: 'Direct phone and WhatsApp enquiry support for your convenience.',
     icon: PhoneCall,
+  },
+  {
+    title: 'Free Home Sample Collection',
+    description: 'Free home sample collection.',
+    icon: Home,
+  },
+  {
+    title: 'Early Morning Sugar Collection',
+    description: 'Sugar sample collection starts at 6:30 AM.',
+    icon: Clock,
   },
 ];
 

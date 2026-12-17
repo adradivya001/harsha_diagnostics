@@ -325,6 +325,386 @@ const TESTS_LIST: DiagnosticTestInfo[] = [
       'Listed on the hospital service board as CVE. Please contact the laboratory for confirmation of the exact test.',
     needsConfirmation: true,
   },
+
+  // J. Diabetic and Endocrine Profile Parameters
+  {
+    id: 'fbs',
+    name: 'Fasting Blood Sugar (FBS)',
+    fullName: 'Fasting Blood Sugar (FBS)',
+    category: 'Diabetes and Glucose',
+    description:
+      'Measures blood glucose levels after fasting, helping screen for and monitor diabetes.',
+  },
+  {
+    id: 'ppbs',
+    name: 'Post Prandial Blood Sugar (PPBS)',
+    fullName: 'Post Prandial Blood Sugar (PPBS)',
+    category: 'Diabetes and Glucose',
+    description:
+      'Measures blood glucose levels after a meal to understand how the body processes sugar after eating.',
+  },
+  {
+    id: 'eag',
+    name: 'Estimated Average Glucose (eAG)',
+    fullName: 'Estimated Average Glucose (eAG)',
+    category: 'Diabetes and Glucose',
+    description:
+      'Converts HbA1c results into an estimated average blood glucose value for easier understanding.',
+  },
+  {
+    id: 't3',
+    name: 'T3',
+    fullName: 'Triiodothyronine',
+    category: 'Thyroid and Hormone',
+    description:
+      'Measures the T3 thyroid hormone, which helps regulate metabolism, energy use and other body functions.',
+  },
+  {
+    id: 't4',
+    name: 'T4',
+    fullName: 'Thyroxine',
+    category: 'Thyroid and Hormone',
+    description:
+      'Measures the T4 thyroid hormone, which plays an important role in regulating metabolism and growth.',
+  },
+  {
+    id: 'tsh',
+    name: 'TSH',
+    fullName: 'Thyroid Stimulating Hormone',
+    category: 'Thyroid and Hormone',
+    description:
+      'Measures the hormone that regulates thyroid activity and helps assess thyroid function.',
+  },
+  {
+    id: 'bilirubin-total',
+    name: 'Bilirubin Total',
+    fullName: 'Bilirubin Total',
+    category: 'Liver Function',
+    description:
+      'Measures the total bilirubin level in the blood and helps assess liver function and bilirubin processing.',
+  },
+  {
+    id: 'bilirubin-direct',
+    name: 'Bilirubin Direct',
+    fullName: 'Bilirubin Direct',
+    category: 'Liver Function',
+    description:
+      'Measures direct bilirubin, which is processed by the liver and helps evaluate liver and bile flow conditions.',
+  },
+  {
+    id: 'bilirubin-indirect',
+    name: 'Bilirubin Indirect',
+    fullName: 'Bilirubin Indirect',
+    category: 'Liver Function',
+    description:
+      'Measures indirect bilirubin, which is produced during the breakdown of red blood cells.',
+  },
+  {
+    id: 'sgot-ast',
+    name: 'SGOT (AST)',
+    fullName: 'Aspartate Aminotransferase',
+    category: 'Liver Function',
+    description:
+      'Measures an enzyme found in the liver, heart and muscles. Abnormal levels may indicate tissue or liver damage.',
+  },
+  {
+    id: 'sgpt-alt',
+    name: 'SGPT (ALT)',
+    fullName: 'Alanine Aminotransferase',
+    category: 'Liver Function',
+    description:
+      'Measures an enzyme primarily found in the liver and helps assess possible liver cell damage.',
+  },
+  {
+    id: 'urea',
+    name: 'Urea',
+    fullName: 'Blood Urea',
+    category: 'Kidney Function',
+    description:
+      'Measures urea levels in the blood and helps evaluate kidney function and protein waste removal.',
+  },
+  {
+    id: 'creatinine',
+    name: 'Creatinine',
+    fullName: 'Serum Creatinine',
+    category: 'Kidney Function',
+    description:
+      'Measures creatinine levels in the blood and helps assess how effectively the kidneys filter waste.',
+  },
+  {
+    id: 'total-cholesterol',
+    name: 'Total Cholesterol',
+    fullName: 'Total Cholesterol',
+    category: 'Lipid Profile',
+    description:
+      'Measures the total amount of cholesterol in the blood and helps assess cardiovascular health.',
+  },
+  {
+    id: 'triglycerides',
+    name: 'Triglycerides',
+    fullName: 'Serum Triglycerides',
+    category: 'Lipid Profile',
+    description:
+      'Measures triglyceride levels in the blood. Elevated levels may contribute to cardiovascular risk.',
+  },
+  {
+    id: 'fus',
+    name: 'Fasting Urine Sugar (FUS)',
+    fullName: 'Fasting Urine Sugar (FUS)',
+    category: 'Coagulation and Urine',
+    description:
+      'Checks for the presence of glucose in a fasting urine sample and may help identify abnormal glucose levels.',
+  },
+  {
+    id: 'ppus',
+    name: 'Post Prandial Urine Sugar (PPUS)',
+    fullName: 'Post Prandial Urine Sugar (PPUS)',
+    category: 'Coagulation and Urine',
+    description:
+      'Checks for glucose in a urine sample collected after a meal.',
+  },
+  {
+    id: 'fasting-urine-protein',
+    name: 'Fasting Urine Protein',
+    fullName: 'Fasting Urine Protein',
+    category: 'Coagulation and Urine',
+    description:
+      'Checks for protein in a fasting urine sample. Protein in urine may indicate a kidney-related concern and may require further evaluation.',
+  },
+  {
+    id: 'pp-urine-protein',
+    name: 'Post Prandial Urine Protein',
+    fullName: 'Post Prandial Urine Protein',
+    category: 'Coagulation and Urine',
+    description:
+      'Checks for protein in a urine sample collected after a meal.',
+  },
+  {
+    id: 'hemoglobin',
+    name: 'Hemoglobin',
+    fullName: 'Hemoglobin',
+    category: 'Blood and General Health',
+    description:
+      'Measures the oxygen-carrying protein in red blood cells.',
+  },
+  {
+    id: 'rbc-count',
+    name: 'RBC Count',
+    fullName: 'Red Blood Cell Count',
+    category: 'Blood and General Health',
+    description:
+      'Measures the number of red blood cells.',
+  },
+  {
+    id: 'hct-pcv',
+    name: 'HCT / PCV',
+    fullName: 'Hematocrit / Packed Cell Volume',
+    category: 'Blood and General Health',
+    description:
+      'Measures the proportion of blood volume occupied by red blood cells.',
+  },
+  {
+    id: 'mcv',
+    name: 'MCV',
+    fullName: 'Mean Corpuscular Volume',
+    category: 'Blood and General Health',
+    description:
+      'Measures the average size of red blood cells.',
+  },
+  {
+    id: 'mch',
+    name: 'MCH',
+    fullName: 'Mean Corpuscular Hemoglobin',
+    category: 'Blood and General Health',
+    description:
+      'Measures the average amount of hemoglobin in each red blood cell.',
+  },
+  {
+    id: 'mchc',
+    name: 'MCHC',
+    fullName: 'Mean Corpuscular Hemoglobin Concentration',
+    category: 'Blood and General Health',
+    description:
+      'Measures the average concentration of hemoglobin in red blood cells.',
+  },
+  {
+    id: 'rdw-cv',
+    name: 'RDW-CV',
+    fullName: 'Red Cell Distribution Width – CV',
+    category: 'Blood and General Health',
+    description:
+      'Measures variation in red blood cell size.',
+  },
+  {
+    id: 'rdw-sd',
+    name: 'RDW-SD',
+    fullName: 'Red Cell Distribution Width – SD',
+    category: 'Blood and General Health',
+    description:
+      'Measures the distribution of red blood cell sizes.',
+  },
+  {
+    id: 'total-wbc',
+    name: 'Total WBC',
+    fullName: 'Total White Blood Cell Count',
+    category: 'Blood and General Health',
+    description:
+      'Measures the total number of white blood cells.',
+  },
+  {
+    id: 'neutrophils',
+    name: 'Neutrophils',
+    fullName: 'Neutrophils',
+    category: 'Blood and General Health',
+    description:
+      'A type of white blood cell involved in fighting infections.',
+  },
+  {
+    id: 'lymphocytes',
+    name: 'Lymphocytes',
+    fullName: 'Lymphocytes',
+    category: 'Blood and General Health',
+    description:
+      'White blood cells that support immune defence.',
+  },
+  {
+    id: 'monocytes',
+    name: 'Monocytes',
+    fullName: 'Monocytes',
+    category: 'Blood and General Health',
+    description:
+      'White blood cells that help remove germs and damaged cells.',
+  },
+  {
+    id: 'eosinophils',
+    name: 'Eosinophils',
+    fullName: 'Eosinophils',
+    category: 'Blood and General Health',
+    description:
+      'White blood cells involved in allergic responses and parasite defence.',
+  },
+  {
+    id: 'basophils',
+    name: 'Basophils',
+    fullName: 'Basophils',
+    category: 'Blood and General Health',
+    description:
+      'White blood cells involved in allergic and inflammatory responses.',
+  },
+  {
+    id: 'platelet-count',
+    name: 'Platelet Count',
+    fullName: 'Platelet Count',
+    category: 'Blood and General Health',
+    description:
+      'Measures the number of platelets involved in blood clotting.',
+  },
+  {
+    id: 'mpv',
+    name: 'MPV',
+    fullName: 'Mean Platelet Volume',
+    category: 'Blood and General Health',
+    description:
+      'Measures the average size of platelets.',
+  },
+  {
+    id: 'pct',
+    name: 'PCT',
+    fullName: 'Plateletcrit',
+    category: 'Blood and General Health',
+    description:
+      'Measures the proportion of blood volume occupied by platelets.',
+  },
+  {
+    id: 'p-lcr',
+    name: 'P-LCR',
+    fullName: 'Platelet Large Cell Ratio',
+    category: 'Blood and General Health',
+    description:
+      'Measures the proportion of larger platelets.',
+  },
+  {
+    id: 'p-lcc',
+    name: 'P-LCC',
+    fullName: 'Platelet Large Cell Count',
+    category: 'Blood and General Health',
+    description:
+      'Measures the number of large platelets.',
+  },
+  {
+    id: 'pdw-sd',
+    name: 'PDW-SD',
+    fullName: 'Platelet Distribution Width – SD',
+    category: 'Blood and General Health',
+    description:
+      'Measures variation in platelet size.',
+  },
+  {
+    id: 'pdw-cv',
+    name: 'PDW-CV',
+    fullName: 'Platelet Distribution Width – CV',
+    category: 'Blood and General Health',
+    description:
+      'Measures platelet size distribution variation.',
+  },
+
+  // K. Arthritis Profile Parameters
+  {
+    id: 'arthritis-ra-factor',
+    name: 'Rheumatoid Factor (RA Factor)',
+    fullName: 'Rheumatoid Factor (RA Factor)',
+    category: 'Arthritis and Autoimmune',
+    description:
+      'Measures rheumatoid factor antibodies, which may be present in rheumatoid arthritis and other conditions.',
+  },
+  {
+    id: 'arthritis-esr',
+    name: 'Erythrocyte Sedimentation Rate (ESR)',
+    fullName: 'Erythrocyte Sedimentation Rate (ESR)',
+    category: 'Arthritis and Autoimmune',
+    description:
+      'Measures how quickly red blood cells settle in a test tube and helps assess inflammation.',
+  },
+  {
+    id: 'arthritis-aso',
+    name: 'Anti Streptolysin O (ASO)',
+    fullName: 'Anti Streptolysin O (ASO)',
+    category: 'Arthritis and Autoimmune',
+    description:
+      'Measures antibodies produced after certain streptococcal infections.',
+  },
+  {
+    id: 'arthritis-crp',
+    name: 'C-Reactive Protein (CRP)',
+    fullName: 'C-Reactive Protein (CRP)',
+    category: 'Arthritis and Autoimmune',
+    description:
+      'Measures a protein that increases during inflammation and helps assess inflammatory conditions.',
+  },
+  {
+    id: 'arthritis-anti-ccp',
+    name: 'Anti CCP',
+    fullName: 'Anti-Cyclic Citrullinated Peptide Antibody',
+    category: 'Arthritis and Autoimmune',
+    description:
+      'Detects antibodies that can help doctors assess rheumatoid arthritis.',
+  },
+  {
+    id: 'arthritis-uric-acid',
+    name: 'Uric Acid',
+    fullName: 'Serum Uric Acid',
+    category: 'Arthritis and Autoimmune',
+    description:
+      'Measures uric acid levels in the blood and helps assess conditions associated with elevated uric acid.',
+  },
+  {
+    id: 'vitamin-d-25-oh',
+    name: 'Vitamin D - 25 OH',
+    fullName: '25-Hydroxy Vitamin D',
+    category: 'Vitamins and Minerals',
+    description:
+      'Measures 25-hydroxy Vitamin D levels to assess Vitamin D status.',
+  },
 ];
 
 const TEST_MAP = new Map<string, DiagnosticTestInfo>(
