@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { FlaskConical, ClipboardCheck, HeartHandshake, PhoneCall, Home, Clock } from 'lucide-react';
+import { FlaskConical, HeartHandshake, PhoneCall, Home } from 'lucide-react';
 import { useInView, useReducedMotion } from '@/hooks';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -9,11 +9,6 @@ const REASONS = [
     title: 'Diagnostic Test Packages',
     description: 'Curated preventive health profiles with clear, upfront pricing.',
     icon: FlaskConical,
-  },
-  {
-    title: 'Convenient Test Selection',
-    description: 'View all included tests in each package before enquiring.',
-    icon: ClipboardCheck,
   },
   {
     title: 'Patient-Focused Service',
@@ -30,11 +25,6 @@ const REASONS = [
     description: 'Enjoy convenient diagnostic sample collection at your doorstep without visiting the laboratory.',
     icon: Home,
     ctaLabel: 'Book Home Collection',
-  },
-  {
-    title: 'Early Morning Sugar Collection',
-    description: 'Sugar sample collection starts at 6:30 AM.',
-    icon: Clock,
   },
 ];
 

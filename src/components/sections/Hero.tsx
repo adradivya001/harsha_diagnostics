@@ -195,27 +195,41 @@ export function Hero() {
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
-                  gap: '10px',
-                  padding: '15px 26px',
+                  gap: '12px',
+                  padding: '12px 22px',
                   borderRadius: '16px',
-                  border: '1.5px solid #CBD5E1',
+                  border: '1.5px solid #0F8178',
                   background: '#FFFFFF',
                   color: '#0F172A',
-                  fontSize: '0.9375rem',
-                  fontWeight: 700,
+                  fontSize: '0.95rem',
+                  fontWeight: 750,
                   textDecoration: 'none',
-                  boxShadow: '0 4px 14px rgba(0, 0, 0, 0.04)',
+                  boxShadow: '0 8px 22px rgba(15, 129, 120, 0.14)',
                   transition: 'all 200ms ease',
                 }}
               >
                 <div style={{
-                  width: '30px', height: '30px', borderRadius: '50%', background: '#EFF6FF',
+                  width: '34px', height: '34px', borderRadius: '50%', background: '#E8F5F1',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  boxShadow: '0 2px 6px rgba(2, 132, 199, 0.2)'
+                  boxShadow: '0 2px 6px rgba(15, 129, 120, 0.18)',
+                  flexShrink: 0,
                 }}>
-                  <Phone size={15} color="#0284C7" />
+                  <Phone size={16} color="#0F766E" />
                 </div>
-                <span>Call Now: {siteConfig.contact.phoneDisplay}</span>
+                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '4px', lineHeight: 1.2 }}>
+                  <span>Call Now: {siteConfig.contact.phoneDisplay}</span>
+                  <span style={{
+                    fontSize: '0.72rem',
+                    fontWeight: 750,
+                    color: '#065F46',
+                    background: '#D1FAE5',
+                    border: '1px solid #A7F3D0',
+                    padding: '2px 8px',
+                    borderRadius: '999px',
+                  }}>
+                    Free Home Sample Collection
+                  </span>
+                </div>
               </motion.a>
 
               {/* Location Badge (moved from hero image) */}
