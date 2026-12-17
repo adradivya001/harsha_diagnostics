@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Phone, MapPin, Heart } from 'lucide-react';
 import { siteConfig } from '@/content/site.config';
-import { specialities } from '@/content/specialities';
+import { diagnosticPackages } from '@/content/packages';
 import logoIcon from '@/assets/logo/logo-icon.png';
 
 export function Footer() {
@@ -82,24 +82,34 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Specialities */}
+          {/* Test Profiles */}
           <div>
             <h3 style={{ fontFamily: 'Fraunces, Georgia, serif', fontSize: '1rem', fontWeight: 600, marginBottom: '1rem', color: 'var(--dark-text)' }}>
-              Specialities
+              Test Profiles
             </h3>
             <ul style={{ display: 'flex', flexDirection: 'column', gap: 8, listStyle: 'none', padding: 0, margin: 0 }}>
-              {specialities.map((s) => (
-                <li key={s.slug}>
+              {diagnosticPackages.map((pkg) => (
+                <li key={pkg.id}>
                   <Link
-                    to={`/specialities/${s.slug}`}
+                    to="/#packages"
                     style={{ color: 'var(--dark-text-muted)', fontSize: '0.875rem', transition: 'color 150ms' }}
                     onMouseEnter={e => (e.currentTarget.style.color = 'var(--dark-text)')}
                     onMouseLeave={e => (e.currentTarget.style.color = 'var(--dark-text-muted)')}
                   >
-                    {s.name}
+                    {pkg.name}
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  to="/#facilities"
+                  style={{ color: 'var(--dark-text-muted)', fontSize: '0.875rem', transition: 'color 150ms' }}
+                  onMouseEnter={e => (e.currentTarget.style.color = 'var(--dark-text)')}
+                  onMouseLeave={e => (e.currentTarget.style.color = 'var(--dark-text-muted)')}
+                >
+                  Free Home Sample Collection
+                </Link>
+              </li>
             </ul>
           </div>
 

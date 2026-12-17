@@ -1,6 +1,7 @@
 import { MapPin, Phone, Clock, Building2, MessageCircle, Navigation } from 'lucide-react';
 import { useInView, useReducedMotion } from '@/hooks';
 import { motion } from 'framer-motion';
+import { siteConfig } from '@/content/site.config';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const MAPS_URL =
@@ -142,45 +143,22 @@ export function Contact() {
               </div>
             </div>
 
-            {/* Bottom Call Button */}
-            <a
-              href="tel:+919398820185"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: 8,
-                padding: '14px 18px',
-                borderRadius: 14,
-                background: 'white',
-                border: '1px solid var(--border)',
-                color: 'var(--text)',
-                fontWeight: 700,
-                fontSize: '0.9rem',
-                textDecoration: 'none',
-                boxShadow: 'var(--shadow-sm)',
-                width: '100%',
-              }}
-            >
-              <Phone size={16} color="var(--primary)" />
-              <span>Call Lab: +91 93988 20185</span>
-            </a>
           </div>
 
-          {/* Right Column: Interactive Map Card */}
-          <div
-            style={{
-              background: 'white',
-              borderRadius: 24,
-              padding: 24,
-              border: '1px solid var(--border)',
-              boxShadow: 'var(--shadow-md)',
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'space-between',
-              gap: 16,
-            }}
-          >
+          {/* Right Column: Interactive Map Card + Home Sample Collection */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+            <div
+              style={{
+                background: 'white',
+                borderRadius: 20,
+                padding: 20,
+                border: '1px solid var(--border)',
+                boxShadow: 'var(--shadow-md)',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: 14,
+              }}
+            >
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
               <div>
                 <div style={{ fontSize: '0.7rem', fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--primary)' }}>
@@ -210,7 +188,7 @@ export function Contact() {
               </a>
             </div>
 
-            <div style={{ borderRadius: 16, overflow: 'hidden', border: '1px solid var(--border)', height: 280 }}>
+            <div style={{ borderRadius: 14, overflow: 'hidden', border: '1px solid var(--border)', height: 220 }}>
               <iframe
                 title="Harsha Diagnostics Location Map"
                 src={MAPS_EMBED_URL}
@@ -221,20 +199,49 @@ export function Contact() {
                 referrerPolicy="no-referrer-when-downgrade"
               />
             </div>
+          </div>
+          </div>
+        </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12, paddingTop: 12, borderTop: '1px solid var(--border)' }}>
-              <div>
-                <div style={{ fontWeight: 700, fontSize: '0.9rem', color: 'var(--text)' }}>Enquire at Harsha Diagnostics</div>
-                <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>+91 93988 20185</div>
-              </div>
-              <a
-                href="tel:+919398820185"
-                className="btn btn-primary"
-              >
-                <Phone size={15} />
-                <span>Call Now</span>
-              </a>
+        {/* Home Sample Collection Card (Full Width) */}
+        <div
+          style={{
+            marginTop: 20,
+            width: '100%',
+            background: 'var(--primary-bg)',
+            borderRadius: 16,
+            padding: '20px 24px',
+            border: '1px solid var(--primary-border)',
+            boxShadow: 'var(--shadow-sm)',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 10,
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 6 }}>
+            <span style={{ fontWeight: 800, fontSize: '0.95rem', color: 'var(--primary)', letterSpacing: '0.01em' }}>
+              FREE HOME SAMPLE COLLECTION
+            </span>
+            <span style={{ fontSize: '0.72rem', fontWeight: 700, color: '#0F766E', letterSpacing: '0.06em' }}>
+              FAST · SAFE · RELIABLE
+            </span>
+          </div>
+          <p style={{ fontSize: '0.84rem', color: 'var(--text-muted)', lineHeight: 1.55, margin: 0 }}>
+            Get your diagnostic blood samples collected conveniently from the comfort of your home. Harsha Diagnostics provides free home sample collection to make diagnostic testing easier and more accessible.
+          </p>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px 20px', fontSize: '0.8rem', fontWeight: 600, color: 'var(--text)' }}>
+              <span>• Accurate Results</span>
+              <span>• Advanced Technology</span>
+              <span>• Safe Sample Collection</span>
+              <span>• Patient-Focused Care</span>
             </div>
+            <a
+              href="tel:+919398820185"
+              className="btn btn-primary btn-sm"
+            >
+              <Phone size={14} /> Call Now
+            </a>
           </div>
         </div>
       </div>

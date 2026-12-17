@@ -27,8 +27,9 @@ const REASONS = [
   },
   {
     title: 'Free Home Sample Collection',
-    description: 'Free home sample collection.',
+    description: 'Enjoy convenient diagnostic sample collection at your doorstep without visiting the laboratory.',
     icon: Home,
+    ctaLabel: 'Book Home Collection',
   },
   {
     title: 'Early Morning Sugar Collection',
