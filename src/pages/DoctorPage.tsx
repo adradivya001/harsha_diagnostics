@@ -14,8 +14,8 @@ export function DoctorPage() {
   return (
     <>
       <Helmet>
-        <title>{doctor.name} — {doctor.designation} | Sree SS Yashoda Hospital</title>
-        <meta name="description" content={`${doctor.name} is a ${doctor.designation} at Sree SS Yashoda Hospital, Anantapur. ${doctor.qualifications}. ${doctor.apmcReg}. ${doctor.focusAreas.join(', ')}.`} />
+        <title>{doctor.name} — {doctor.designation} | {siteConfig.name}</title>
+        <meta name="description" content={`${doctor.name} is a ${doctor.designation} at ${siteConfig.name}, Anantapur. ${doctor.qualifications}. ${doctor.apmcReg}. ${doctor.focusAreas.join(', ')}.`} />
         <link rel="canonical" href={`${siteConfig.seo.siteUrl}/doctors/${doctor.slug}`} />
         <script type="application/ld+json">{JSON.stringify({
           '@context': 'https://schema.org',

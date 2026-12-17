@@ -35,17 +35,17 @@ export function TermsPage() {
 
             <section>
               <h2 style={{ fontFamily: 'Fraunces, Georgia, serif', fontSize: '1.25rem', fontWeight: 600, color: 'var(--text)', marginBottom: '0.75rem' }}>Appointment Requests</h2>
-              <p>Submitting an appointment request form on this website does not constitute a confirmed appointment. Appointment details will be confirmed by the hospital team directly. This website and its appointment form should not be used to communicate urgent or emergency medical concerns — please contact emergency services or visit the hospital directly in such cases.</p>
+              <p>Submitting an enquiry or appointment request on this website does not constitute a confirmed booking. Details will be confirmed by the {siteConfig.name} team directly.</p>
             </section>
 
             <section>
               <h2 style={{ fontFamily: 'Fraunces, Georgia, serif', fontSize: '1.25rem', fontWeight: 600, color: 'var(--text)', marginBottom: '0.75rem' }}>Identity</h2>
-              <p>Sree SS Yashoda Hospital, Anantapur is an independent hospital. It is not affiliated with or part of the Yashoda Hospitals group headquartered in Hyderabad.</p>
+              <p>{siteConfig.name}, Anantapur is an independent diagnostic and pathology center.</p>
             </section>
 
             <section>
               <h2 style={{ fontFamily: 'Fraunces, Georgia, serif', fontSize: '1.25rem', fontWeight: 600, color: 'var(--text)', marginBottom: '0.75rem' }}>Intellectual Property</h2>
-              <p>All content on this website — including text, images and design — is the property of Sree SS Yashoda Hospital unless otherwise stated. Unauthorised reproduction or use is not permitted.</p>
+              <p>All content on this website — including text, images and design — is the property of {siteConfig.name} unless otherwise stated. Unauthorised reproduction or use is not permitted.</p>
             </section>
 
             <section>

@@ -8,8 +8,8 @@ export function BlogPage() {
   return (
     <>
       <Helmet>
-        <title>Health Articles | Sree SS Yashoda Hospital, Anantapur</title>
-        <meta name="description" content="Read health articles and guides from Sree SS Yashoda Hospital, Anantapur." />
+        <title>Health Articles | {siteConfig.name}, Anantapur</title>
+        <meta name="description" content={`Read health articles and guides from ${siteConfig.name}, Anantapur.`} />
         <link rel="canonical" href={`${siteConfig.seo.siteUrl}/blog`} />
       </Helmet>
 

@@ -17,8 +17,8 @@ export function SpecialityPage() {
   return (
     <>
       <Helmet>
-        <title>{spec.name} | Sree SS Yashoda Hospital, Anantapur</title>
-        <meta name="description" content={`${spec.name} at Sree SS Yashoda Hospital, Anantapur. ${spec.description}`} />
+        <title>{spec.name} | {siteConfig.name}, Anantapur</title>
+        <meta name="description" content={`${spec.name} at ${siteConfig.name}, Anantapur. ${spec.description}`} />
         <link rel="canonical" href={`${siteConfig.seo.siteUrl}/specialities/${spec.slug}`} />
       </Helmet>
 

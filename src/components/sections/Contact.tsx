@@ -1,12 +1,12 @@
-import { MapPin, Phone, Clock, Building2, MessageCircle, Navigation, CheckCircle2 } from 'lucide-react';
+import { MapPin, Phone, Clock, Building2, MessageCircle, Navigation } from 'lucide-react';
 import { useInView, useReducedMotion } from '@/hooks';
 import { motion } from 'framer-motion';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const MAPS_URL =
-  'https://maps.google.com/?q=Venkateswara+Swami+arch+80+Feet+Rd+Drivers+Colony+Anantapur+515001';
+  'https://maps.google.com/?q=Venkateswara+Swami+arch+Housing+board+colony+Anantapur+Andhra+Pradesh+515001';
 const MAPS_EMBED_URL =
-  'https://maps.google.com/maps?q=Venkateswara+Swami+arch+80+Feet+Rd+Drivers+Colony+Anantapur+515001&output=embed';
+  'https://maps.google.com/maps?q=Venkateswara+Swami+arch+Housing+board+colony+Anantapur+Andhra+Pradesh+515001&output=embed';
 
 export function Contact() {
   const [ref, inView] = useInView<HTMLElement>();
@@ -83,10 +83,10 @@ export function Contact() {
                   Harsha Diagnostics
                 </h3>
                 <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', lineHeight: 1.6, margin: 0 }}>
-                  Venkateswara Swami arch, MIG bus stand, 26/3, 80 Feet Rd, opposite to Housing board, Drivers Colony, Anantapur, Andhra Pradesh 515001
+                  Venkateswara Swami arch, Housing board colony, Anantapur, Andhra Pradesh 515001
                 </p>
                 <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem', marginTop: 6 }}>
-                  <strong>Landmark:</strong> Opposite to Housing board, Drivers Colony
+                  <strong>Landmark:</strong> Venkateswara Swami arch, Housing board colony
                 </p>
               </div>
 
@@ -220,17 +220,6 @@ export function Contact() {
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
               />
-            </div>
-
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '8px 12px', borderRadius: 10, background: 'var(--bg-alt)', border: '1px solid var(--border)', fontSize: '0.78rem', color: 'var(--text-muted)' }}>
-                <CheckCircle2 size={14} color="var(--primary)" />
-                <span>Drivers Colony, 80 Feet Rd</span>
-              </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '8px 12px', borderRadius: 10, background: 'var(--bg-alt)', border: '1px solid var(--border)', fontSize: '0.78rem', color: 'var(--text-muted)' }}>
-                <CheckCircle2 size={14} color="var(--primary)" />
-                <span>Near MIG Bus Stand</span>
-              </div>
             </div>
 
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12, paddingTop: 12, borderTop: '1px solid var(--border)' }}>

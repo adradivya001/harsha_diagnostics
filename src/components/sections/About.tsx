@@ -1,8 +1,8 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle2, FlaskConical } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { useInView, useReducedMotion } from '@/hooks';
-import diagnosticsImg from '@/assets/hero/diagnostics.png';
+import aboutImg from '@/assets/hero/about-screening.png';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -40,50 +40,10 @@ export function About() {
               }}
             >
               <img
-                src={diagnosticsImg}
-                alt="Harsha Diagnostics Laboratory"
-                style={{ width: '100%', height: 'clamp(280px, 34vw, 400px)', objectFit: 'cover', objectPosition: 'center 25%', display: 'block' }}
+                src={aboutImg}
+                alt="Harsha Diagnostics Preventive Health Screening Consultation"
+                style={{ width: '100%', height: 'clamp(280px, 34vw, 400px)', objectFit: 'cover', objectPosition: 'center 30%', display: 'block' }}
               />
-              <div
-                style={{
-                  position: 'absolute',
-                  bottom: 16,
-                  left: 16,
-                  right: 16,
-                  background: 'rgba(255, 255, 255, 0.94)',
-                  backdropFilter: 'blur(8px)',
-                  borderRadius: 16,
-                  padding: '12px 16px',
-                  border: '1px solid var(--border)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 12,
-                }}
-              >
-                <div
-                  style={{
-                    width: 40,
-                    height: 40,
-                    borderRadius: 12,
-                    background: 'var(--primary-bg)',
-                    color: 'var(--primary)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    flexShrink: 0,
-                  }}
-                >
-                  <FlaskConical size={20} />
-                </div>
-                <div>
-                  <div style={{ fontWeight: 700, fontSize: '0.875rem', color: 'var(--text)' }}>
-                    Harsha Diagnostic Center
-                  </div>
-                  <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
-                    Drivers Colony, Anantapur · Preventive Health Screening
-                  </div>
-                </div>
-              </div>
             </div>
           </motion.div>
 
@@ -125,30 +85,7 @@ export function About() {
               </p>
             </div>
 
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 22, marginBottom: 24 }}>
-              {['5 Diagnostic Profiles', 'Transparent Pricing', 'Patient-Focused Care'].map((item) => (
-                <span
-                  key={item}
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: 6,
-                    padding: '6px 12px',
-                    borderRadius: 999,
-                    background: 'var(--primary-bg)',
-                    border: '1px solid var(--primary-border)',
-                    color: 'var(--primary)',
-                    fontSize: '0.78rem',
-                    fontWeight: 700,
-                  }}
-                >
-                  <CheckCircle2 size={14} />
-                  <span>{item}</span>
-                </span>
-              ))}
-            </div>
-
-            <Link to="/tests" className="btn btn-primary" style={{ width: 'fit-content' }}>
+            <Link to="/tests" className="btn btn-primary" style={{ width: 'fit-content', marginTop: 24 }}>
               <span>Explore Test Packages</span>
               <ArrowRight size={15} />
             </Link>

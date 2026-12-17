@@ -1,14 +1,14 @@
 import { motion } from 'framer-motion';
-import { BedDouble, LayoutGrid, MapPin, Award } from 'lucide-react';
+import { FlaskConical, LayoutGrid, MapPin, Award } from 'lucide-react';
 import { useInView, useCountUp, useReducedMotion } from '@/hooks';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 const stats = [
-  { icon: BedDouble,   number: 52,   suffix: '',  label: 'Beds',           sub: 'Inpatient Capacity',  color: '#C0183E', bg: '#FFF1F4', border: '#F5C2CE' },
-  { icon: LayoutGrid,  number: 9,    suffix: '+', label: 'Specialities',   sub: 'Areas of Expert Care', color: '#1C3A6E', bg: '#EFF4FF', border: '#C7D5F0' },
-  { icon: Award,       number: null, suffix: '',  label: 'Specialists',    sub: 'Expert Doctors On-Site', color: '#0891B2', bg: '#ECFEFF', border: '#BAE6F7' },
-  { icon: MapPin,      number: null, suffix: '',  label: 'Khaja Nagar',    sub: 'Anantapur, AP',        color: '#D97706', bg: '#FFFBEB', border: '#FDE68A' },
+  { icon: FlaskConical, number: 5,    suffix: '+', label: 'Health Profiles', sub: 'Preventive Screening',  color: '#C0183E', bg: '#FFF1F4', border: '#F5C2CE' },
+  { icon: LayoutGrid,   number: 60,   suffix: '+', label: 'Lab Tests',       sub: 'Blood & Organ Panels',  color: '#1C3A6E', bg: '#EFF4FF', border: '#C7D5F0' },
+  { icon: Award,        number: null, suffix: '',  label: 'Same-Day',        sub: 'Accurate Lab Reports',  color: '#0891B2', bg: '#ECFEFF', border: '#BAE6F7' },
+  { icon: MapPin,       number: null, suffix: '',  label: 'Housing Board Colony', sub: 'Anantapur, AP 515001', color: '#D97706', bg: '#FFFBEB', border: '#FDE68A' },
 ];
 
 function StatItem({ icon: Icon, number, suffix, label, sub, index, color, bg, border }: {

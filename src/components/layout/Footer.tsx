@@ -113,7 +113,7 @@ export function Footer() {
                 <a href={`tel:${siteConfig.contact.phone}`} style={{ color: 'var(--dark-text-muted)', fontSize: '0.875rem', transition: 'color 150ms' }}
                   onMouseEnter={e => (e.currentTarget.style.color = 'var(--dark-text)')}
                   onMouseLeave={e => (e.currentTarget.style.color = 'var(--dark-text-muted)')}>
-                  Call Hospital
+                  Call Lab
                 </a>
               </li>
               <li>
@@ -132,12 +132,6 @@ export function Footer() {
                 </li>
               )}
             </ul>
-
-            <div style={{ marginTop: '1.5rem', padding: '12px 16px', background: 'var(--dark-surface)', borderRadius: 12, border: '1px solid var(--dark-border)' }}>
-              <p style={{ fontSize: '0.8rem', color: 'var(--dark-text-muted)', lineHeight: 1.6 }}>
-                Information on this website is for general awareness and doesn't replace professional medical advice.
-              </p>
-            </div>
           </div>
         </div>
 

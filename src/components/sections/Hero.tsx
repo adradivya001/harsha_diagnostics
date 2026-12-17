@@ -1,9 +1,9 @@
-import { useRef, useState, useEffect } from 'react';
-import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
+import { useRef } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import {
-  ArrowRight, BedDouble, Phone, ShieldCheck, Activity,
+  ArrowRight, Phone, ShieldCheck, Activity,
   Stethoscope, Clock, Award, MapPin, HeartPulse, UserCheck,
-  CheckCircle2, Sparkles, ChevronRight, Zap
+  CheckCircle2, ChevronRight
 } from 'lucide-react';
 import { siteConfig } from '@/content/site.config';
 import { useReducedMotion } from '@/hooks';
@@ -30,29 +30,11 @@ const itemVariants = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } }
 };
 
-/* Specialty Ticker Item */
-const tickerSpecialties = [
-  'Senior Citizen Profile',
-  'Alcohol Profile',
-  'Cardiac Profile',
-  'Complete Arthritis',
-  'Womens Gynic Profile',
-];
-
 export function Hero() {
   const rm = useReducedMotion();
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
   const heroY = useTransform(scrollYProgress, [0, 1], [0, rm ? 0 : 35]);
-
-  /* Animated Specialty Ticker index */
-  const [tickerIndex, setTickerIndex] = useState(0);
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setTickerIndex(prev => (prev + 1) % tickerSpecialties.length);
-    }, 3200);
-    return () => clearInterval(timer);
-  }, []);
 
   return (
     <section
@@ -152,80 +134,6 @@ export function Hero() {
             variants={containerVariants}
             className="hero-left-col"
           >
-            {/* Live Hospital Badge */}
-            <motion.div variants={itemVariants} style={{ marginTop: '0.5rem', marginBottom: '0.75rem' }}>
-              <div style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                flexWrap: 'wrap',
-                gap: '6px 9px',
-                padding: '8px 16px',
-                borderRadius: '20px',
-                background: 'var(--primary-bg)',
-                border: '1px solid var(--primary-border)',
-                boxShadow: '0 2px 8px rgba(15, 129, 120, 0.06)',
-                maxWidth: '100%',
-              }}>
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
-                  <motion.span
-                    animate={rm ? {} : { scale: [1, 1.4, 1], opacity: [1, 0.6, 1] }}
-                    transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
-                    style={{
-                      width: '9px',
-                      height: '9px',
-                      borderRadius: '50%',
-                      background: '#22C55E',
-                      boxShadow: '0 0 10px #22C55E',
-                      flexShrink: 0,
-                    }}
-                  />
-                  <span style={{ fontSize: '0.8125rem', fontWeight: 750, color: '#0F766E', letterSpacing: '0.01em' }}>
-                    Diagnostic Testing &amp; Health Screening
-                  </span>
-                </span>
-                <span className="hero-badge-divider" style={{ width: '1px', height: '14px', background: '#0F766E30', margin: '0 2px' }} />
-                <span style={{ fontSize: '0.75rem', fontWeight: 650, color: '#0284C7', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                  <Zap size={12} color="#0284C7" style={{ flexShrink: 0 }} /> Comprehensive Diagnostic Test Packages
-                </span>
-              </div>
-            </motion.div>
-
-            {/* Dynamic Animated Specialty Ticker Bar */}
-            <motion.div variants={itemVariants} style={{ marginTop: '0.5rem', marginBottom: '0.75rem' }}>
-              <div style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                flexWrap: 'wrap',
-                gap: '8px',
-                padding: '6px 14px',
-                borderRadius: '100px',
-                background: '#F0F9FF',
-                border: '1px solid #BAE6FD',
-                color: '#0369A1',
-                fontSize: '0.8125rem',
-                fontWeight: 650,
-                maxWidth: '100%',
-              }}>
-                <Sparkles size={14} color="#0284C7" style={{ flexShrink: 0 }} />
-                <span>Package Focus:</span>
-                <div style={{ minHeight: '20px', position: 'relative', flex: '0 1 auto', minWidth: 0 }}>
-                  <AnimatePresence mode="wait">
-                    <motion.span
-                      key={tickerIndex}
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -10 }}
-                      transition={{ duration: 0.3, ease: 'easeInOut' }}
-                      style={{ display: 'inline-block', fontWeight: 750, color: '#0284C7', whiteSpace: 'normal', lineHeight: 1.35 }}
-                    >
-                      {tickerSpecialties[tickerIndex]}
-                    </motion.span>
-                  </AnimatePresence>
-                </div>
-              </div>
-            </motion.div>
-
             {/* Headline H1 */}
             <motion.h1
               variants={itemVariants}
@@ -307,8 +215,40 @@ export function Hero() {
                 }}>
                   <Phone size={15} color="#0284C7" />
                 </div>
-                <span>Call Emergency: {siteConfig.contact.phoneDisplay}</span>
+                <span>Call Now: {siteConfig.contact.phoneDisplay}</span>
               </motion.a>
+
+              {/* Location Badge (moved from hero image) */}
+              <div
+                id="hero-location-badge"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '10px',
+                  padding: '10px 20px',
+                  borderRadius: '16px',
+                  border: '1.5px solid #E2E8F0',
+                  background: '#FFFFFF',
+                  boxShadow: '0 4px 14px rgba(0, 0, 0, 0.04)',
+                }}
+              >
+                <div style={{
+                  width: '30px', height: '30px', borderRadius: '50%', background: '#FFF1F2',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  boxShadow: '0 2px 6px rgba(192, 24, 62, 0.15)',
+                  flexShrink: 0,
+                }}>
+                  <MapPin size={15} color="#C0183E" />
+                </div>
+                <div>
+                  <div style={{ fontSize: '0.84rem', fontWeight: 800, color: '#0F172A', lineHeight: 1.15 }}>
+                    Harsha Diagnostics
+                  </div>
+                  <div style={{ fontSize: '0.72rem', fontWeight: 600, color: '#64748B', marginTop: 2 }}>
+                    Venkateswara Swami arch, Housing board colony, Anantapur, Andhra Pradesh 515001
+                  </div>
+                </div>
+              </div>
             </motion.div>
 
             {/* Diagnostic Info Strip */}
@@ -391,65 +331,8 @@ export function Hero() {
                   {/* Soft Cinematic Vignette Overlay */}
                   <div style={{
                     position: 'absolute', inset: 0,
-                    background: 'linear-gradient(to top, rgba(15, 23, 42, 0.65) 0%, rgba(15, 23, 42, 0.05) 50%, transparent 100%)',
+                    background: 'linear-gradient(to top, rgba(15, 23, 42, 0.35) 0%, rgba(15, 23, 42, 0.04) 50%, transparent 100%)',
                   }} />
-
-                  {/* ✦ FLOATING GLASS BADGE 1: APPCB Certified (Top Right) */}
-                  <motion.div
-                    animate={rm ? {} : { y: [0, -5, 0] }}
-                    transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-                    style={{
-                      position: 'absolute', top: '16px', right: '16px', zIndex: 3,
-                      display: 'flex', alignItems: 'center', gap: '8px',
-                      padding: '8px 16px', borderRadius: '100px',
-                      background: 'rgba(15, 23, 42, 0.88)',
-                      backdropFilter: 'blur(12px)',
-                      border: '1px solid rgba(255, 255, 255, 0.25)',
-                      boxShadow: '0 8px 20px rgba(0,0,0,0.2)',
-                    }}
-                  >
-                    <ShieldCheck size={15} color="#93C5FD" />
-                    <span style={{ fontSize: '0.78rem', fontWeight: 750, color: '#FFFFFF' }}>
-                      Diagnostic Test Packages
-                    </span>
-                  </motion.div>
-
-                  {/* ✦ FLOATING GLASS BADGE 2: Beds Capacity Pill (Top Left) */}
-                  <motion.div
-                    animate={rm ? {} : { y: [0, 5, 0] }}
-                    transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
-                    style={{
-                      position: 'absolute', top: '16px', left: '16px', zIndex: 3,
-                      display: 'flex', alignItems: 'center', gap: '8px',
-                      padding: '8px 16px', borderRadius: '100px',
-                      background: 'rgba(255, 255, 255, 0.95)',
-                      backdropFilter: 'blur(12px)',
-                      boxShadow: '0 8px 20px rgba(0,0,0,0.15)',
-                      border: '1px solid #F9C0CC',
-                    }}
-                  >
-                    <BedDouble size={15} color="#C0183E" />
-                    <span style={{ fontSize: '0.78rem', fontWeight: 800, color: '#0F172A' }}>
-                      Patient-Focused Testing
-                    </span>
-                  </motion.div>
-
-                  {/* ✦ FLOATING GLASS BADGE 3: Location Tag (Bottom Left) */}
-                  <div style={{
-                    position: 'absolute', bottom: '18px', left: '16px', zIndex: 3,
-                    display: 'flex', alignItems: 'center', gap: '8px',
-                    padding: '9px 18px', borderRadius: '100px',
-                    background: 'rgba(255, 255, 255, 0.95)',
-                    backdropFilter: 'blur(12px)',
-                    boxShadow: '0 8px 24px rgba(0,0,0,0.2)',
-                    border: '1px solid rgba(255,255,255,0.8)',
-                  }}>
-                    <MapPin size={16} color="#C0183E" />
-                    <div>
-                      <div style={{ fontSize: '0.8125rem', fontWeight: 800, color: '#0F172A', lineHeight: 1 }}>Harsha Diagnostics</div>
-                      <div style={{ fontSize: '0.6875rem', fontWeight: 600, color: '#64748B', marginTop: 2 }}>Drivers Colony, Anantapur</div>
-                    </div>
-                  </div>
                 </div>
 
                 {/* REAL-TIME DYNAMIC ANIMATED ECG HEARTBEAT WIDGET (Bottom Bar) */}
@@ -554,8 +437,8 @@ export function Hero() {
             },
             {
               icon: MapPin,
-              title: 'Drivers Colony',
-              desc: '80 Feet Rd, Anantapur · Call +91 93988 20185',
+              title: 'Housing Board Colony',
+              desc: 'Venkateswara Swami arch, Anantapur 515001 · +91 93988 20185',
               accent: '#C2410C',
               bg: '#FFF7ED',
               border: '#FED7AA',

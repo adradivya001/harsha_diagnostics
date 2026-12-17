@@ -17,8 +17,8 @@ export const siteConfig = {
     whatsapp: '919398820185',
     email: 'info@harshadiagnostics.com', // TODO_CONFIRM: Replace with verified email if available
     address: {
-      street: 'Venkateswara Swami arch, MIG bus stand, 26/3, 80 Feet Rd',
-      landmark: 'Opposite to Housing board, Drivers Colony',
+      street: 'Venkateswara Swami arch',
+      landmark: 'Housing board colony',
       city: 'Anantapur',
       state: 'Andhra Pradesh',
       country: 'India',
@@ -29,8 +29,8 @@ export const siteConfig = {
       sunday: 'Sunday: 6:30 AM – 5:30 PM',
     },
     coLocatedClinic: 'Shares a multi-tenant building with gynecologist Dr. R. Swetha (MBBS, MS).',
-    mapQuery: 'Venkateswara+Swami+arch+MIG+bus+stand+80+Feet+Rd+Drivers+Colony+Anantapur+Andhra+Pradesh+515001',
-    googleMapsUrl: 'https://maps.google.com/?q=Venkateswara+Swami+arch+80+Feet+Rd+Drivers+Colony+Anantapur+515001',
+    mapQuery: 'Venkateswara+Swami+arch+Housing+board+colony+Anantapur+Andhra+Pradesh+515001',
+    googleMapsUrl: 'https://maps.google.com/?q=Venkateswara+Swami+arch+Housing+board+colony+Anantapur+Andhra+Pradesh+515001',
   },
 
   features: {

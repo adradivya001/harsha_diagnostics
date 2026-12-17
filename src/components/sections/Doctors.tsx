@@ -109,7 +109,7 @@ export function Doctors() {
               Harsha Diagnostics Centre
             </p>
             <p style={{ fontSize: '0.875rem', color: 'var(--text-muted)', lineHeight: 1.6, margin: 0 }}>
-              Drivers Colony, 80 Feet Rd, Anantapur
+              Venkateswara Swami arch, Housing board colony, Anantapur, Andhra Pradesh 515001
             </p>
           </motion.div>
 

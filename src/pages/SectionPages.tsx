@@ -67,7 +67,7 @@ export function ContactPage() {
     <>
       <Helmet>
         <title>Contact Us | {siteConfig.name}</title>
-        <meta name="description" content="Visit Harsha Diagnostics in Drivers Colony, Anantapur or call +91 93988 20185." />
+        <meta name="description" content="Visit Harsha Diagnostics at Venkateswara Swami arch, Housing board colony, Anantapur, Andhra Pradesh 515001 or call +91 93988 20185." />
       </Helmet>
       <div style={{ paddingTop: 72 }}>
         <Contact />
